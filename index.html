@@ -889,9 +889,51 @@
       #scrollTopBtn { display: none !important; }
       #soundToggleMobile { display: none !important; }
       #fabToggle { display: none !important; }
+      #chatWidget { bottom: 5.6rem !important; right: .75rem !important; }
       body { padding-bottom: 72px; }
     }
-    @media (prefers-reduced-motion: reduce) { #scrollTopBtn { transition: none; } }
+    @media (min-width: 641px) {
+      #fabMenu { transition: opacity .28s ease, transform .28s cubic-bezier(.22,1,.36,1) !important; }
+      #fabMenu > a, #fabMenu > button { transition: transform .28s cubic-bezier(.22,1,.36,1), opacity .28s ease, box-shadow .2s ease !important; }
+      #fabMenu.opacity-0 > a, #fabMenu.opacity-0 > button { transform: translateY(12px) scale(.92); opacity: 0; }
+      #fabMenu.opacity-100 > a, #fabMenu.opacity-100 > button { transform: translateY(0) scale(1); opacity: 1; }
+      #fabMenu.opacity-100 > :nth-child(2) { transition-delay: .08s; }
+      #fabToggle { animation: fabPulseFloat 2.6s ease-in-out infinite; }
+      #fabToggle:hover { animation-play-state: paused; transform: translateY(-2px) scale(1.05); }
+      #fabToggle.lottie-active {
+        width: 56px; height: 56px;
+        background: transparent !important; box-shadow: none !important; border: 0 !important;
+        animation: none; overflow: visible;
+      }
+      #fabToggle.lottie-active #fabLottie { width: 70px !important; height: 70px !important; flex: 0 0 70px !important; }
+      #fabToggle.lottie-active #fabToggleIcon { font-size: 22px; }
+      #fabToggle.lottie-active.fab-menu-open {
+        background: transparent !important;
+        border: 0 !important;
+        backdrop-filter: none;
+      }
+      #fabToggle.lottie-active.fab-menu-open::before {
+        content: "";
+        position: absolute; left: 50%; top: 50%;
+        width: 56px; height: 56px;
+        transform: translate(-50%, -50%);
+        border-radius: 9999px;
+        background: rgba(11,17,32,.6);
+        border: 1px solid rgba(255,255,255,.14);
+        backdrop-filter: blur(6px);
+        z-index: 0;
+      }
+      #fabToggle.lottie-active.fab-menu-open #fabToggleIcon {
+        position: relative; z-index: 1;
+        font-size: 22px;
+      }
+      #fabToggle.lottie-active:hover { transform: none; box-shadow: none !important; }
+      @keyframes fabPulseFloat {
+        0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 0 30px rgba(6,182,212,0.4); }
+        50% { transform: translateY(-4px) scale(1.03); box-shadow: 0 0 42px rgba(139,92,246,0.6); }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) { #scrollTopBtn { transition: none; } #fabMenu, #fabMenu > * { transition: none !important; } #fabToggle { animation: none !important; } }
   </style>
 </head>
 
@@ -2397,8 +2439,9 @@
   </div>
 
   <!-- Primary FAB toggle -->
-  <button type="button" id="fabToggle" onclick="toggleFab()" class="group relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-r from-accentCyan to-accentViolet text-white shadow-[0_0_30px_rgba(6,182,212,0.4)] hover:shadow-[0_0_40px_rgba(139,92,246,0.6)] active:scale-95 transition-all flex items-center justify-center border-0 cursor-pointer" aria-label="Open contact options" title="Contact options" aria-expanded="false">
-    <i data-fab-icon class="fa-solid fa-comment-dots text-lg sm:text-xl group-hover:rotate-12 transition-transform"></i>
+  <button type="button" id="fabToggle" onclick="toggleFab()" class="group relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-r from-accentCyan to-accentViolet text-white shadow-[0_0_30px_rgba(6,182,212,0.4)] hover:shadow-[0_0_40px_rgba(139,92,246,0.6)] active:scale-95 transition-all flex items-center justify-center border-0 cursor-pointer overflow-hidden" aria-label="Open contact options" title="Contact options" aria-expanded="false">
+    <span id="fabLottie" class="hidden w-11 h-11 sm:w-12 sm:h-12 pointer-events-none" aria-hidden="true"></span>
+    <i data-fab-icon class="fa-solid fa-comment-dots text-lg sm:text-xl group-hover:rotate-12 transition-transform" id="fabToggleIcon"></i>
   </button>
 </div>
 
@@ -4295,6 +4338,8 @@
     (function () {
       var fabMenu = document.getElementById('fabMenu');
       var fabToggle = document.getElementById('fabToggle');
+      var fabLottie = document.getElementById('fabLottie');
+      var fabToggleIcon = document.getElementById('fabToggleIcon');
       function getFabIcons() { return Array.prototype.slice.call(document.querySelectorAll('[data-fab-icon]')); }
       function getFabToggles() { return Array.prototype.slice.call(document.querySelectorAll('[data-fab-toggle], #fabToggle')); }
       var expanded = false;
@@ -4314,7 +4359,27 @@
             ? 'fa-solid fa-xmark text-lg sm:text-xl transition-transform'
             : 'fa-solid fa-comment-dots text-lg sm:text-xl group-hover:rotate-12 transition-transform';
         });
+        // Desktop floating button: show Lottie when closed, X icon when open.
+        // Keep "lottie-active" in both states so the button size never changes
+        // (prevents the menu from shifting when opening/closing).
+        if (fabLottie && fabToggleIcon) {
+          var lottieReady = !!window.__PNS_FAB_LOTTIE_READY;
+          if (lottieReady && !expanded) {
+            fabLottie.classList.remove('hidden');
+            fabLottie.classList.add('sm:block');
+            fabToggleIcon.style.display = 'none';
+          } else {
+            fabLottie.classList.add('hidden');
+            fabLottie.classList.remove('sm:block');
+            fabToggleIcon.style.display = '';
+          }
+          if (fabToggle) {
+            fabToggle.classList.toggle('lottie-active', lottieReady);
+            fabToggle.classList.toggle('fab-menu-open', expanded);
+          }
+        }
       }
+      window.__pnsSyncFab = syncFabUI;
       window.toggleFab = function () {
         expanded = !expanded;
         syncFabUI();
@@ -4332,6 +4397,42 @@
         if (e.target && e.target.closest && e.target.closest('[data-fab-toggle]')) return;
         collapseFab();
       });
+      // Keep initial state in sync
+      syncFabUI();
+    })();
+  </script>
+
+  <script src="asset/chatbot-animation.js"></script>
+  <script>
+    (function () {
+      if (!window.matchMedia('(min-width: 641px)').matches) return;
+      var container = document.getElementById('fabLottie');
+      if (!container) return;
+      function markReady() {
+        window.__PNS_FAB_LOTTIE_READY = true;
+        var toggle = document.getElementById('fabToggle');
+        if (toggle) toggle.classList.add('lottie-active');
+        if (typeof window.__pnsSyncFab === 'function') window.__pnsSyncFab();
+      }
+      function initLottie() {
+        if (!window.lottie || !window.__PNS_CHATBOT_ANIM) return;
+        try {
+          window.lottie.loadAnimation({
+            container: container,
+            renderer: 'svg',
+            loop: true,
+            autoplay: true,
+            animationData: window.__PNS_CHATBOT_ANIM
+          });
+          markReady();
+        } catch (e) {}
+      }
+      if (window.lottie) { initLottie(); return; }
+      var s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js';
+      s.async = true;
+      s.onload = initLottie;
+      document.head.appendChild(s);
     })();
   </script>
 
