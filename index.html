@@ -4294,10 +4294,10 @@
     (function () {
       var fabMenu = document.getElementById('fabMenu');
       var fabToggle = document.getElementById('fabToggle');
-      var fabIcon = fabToggle ? fabToggle.querySelector('[data-fab-icon]') : null;
+      function getFabIcons() { return Array.prototype.slice.call(document.querySelectorAll('[data-fab-icon]')); }
+      function getFabToggles() { return Array.prototype.slice.call(document.querySelectorAll('[data-fab-toggle], #fabToggle')); }
       var expanded = false;
-      window.toggleFab = function () {
-        expanded = !expanded;
+      function syncFabUI() {
         if (fabMenu) {
           if (expanded) {
             fabMenu.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4', 'scale-95');
@@ -4307,26 +4307,28 @@
             fabMenu.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0', 'scale-100');
           }
         }
-        if (fabToggle) fabToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-        if (fabIcon) fabIcon.className = expanded
-          ? 'fa-solid fa-xmark text-lg sm:text-xl transition-transform'
-          : 'fa-solid fa-comment-dots text-lg sm:text-xl group-hover:rotate-12 transition-transform';
+        getFabToggles().forEach(function (btn) { btn.setAttribute('aria-expanded', expanded ? 'true' : 'false'); });
+        getFabIcons().forEach(function (icon) {
+          icon.className = expanded
+            ? 'fa-solid fa-xmark text-lg sm:text-xl transition-transform'
+            : 'fa-solid fa-comment-dots text-lg sm:text-xl group-hover:rotate-12 transition-transform';
+        });
+      }
+      window.toggleFab = function () {
+        expanded = !expanded;
+        syncFabUI();
       };
       window.collapseFab = function () {
         if (!expanded) return;
         expanded = false;
-        if (fabMenu) {
-          fabMenu.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4', 'scale-95');
-          fabMenu.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0', 'scale-100');
-        }
-        if (fabToggle) fabToggle.setAttribute('aria-expanded', 'false');
-        if (fabIcon) fabIcon.className = 'fa-solid fa-comment-dots text-lg sm:text-xl group-hover:rotate-12 transition-transform';
+        syncFabUI();
       };
       // Close FAB menu when clicking outside
       document.addEventListener('click', function (e) {
         if (!expanded) return;
         var widget = document.getElementById('chatWidget');
         if (widget && widget.contains(e.target)) return;
+        if (e.target && e.target.closest && e.target.closest('[data-fab-toggle]')) return;
         collapseFab();
       });
     })();
@@ -4898,6 +4900,9 @@
     <a class="cta-quote" href="#contact" onclick="document.getElementById('contact')?.scrollIntoView({behavior:'smooth'}); return false;">
       <i class="fa-solid fa-paper-plane"></i> Get Quote
     </a>
+    <button type="button" class="cta-icon-btn cta-contact" data-fab-toggle onclick="toggleFab()" aria-label="Open contact options" title="Contact options" aria-expanded="false">
+      <i data-fab-icon class="fa-solid fa-comment-dots"></i>
+    </button>
   </div>
 
   <script>
