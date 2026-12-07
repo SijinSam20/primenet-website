@@ -866,21 +866,28 @@
     #mobileCtaBar { display: none; }
     @media (max-width: 640px) {
       #mobileCtaBar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-        gap: .5rem; padding: .6rem .75rem; background: rgba(11,17,32,.92);
+        gap: .4rem; padding: .55rem .6rem; background: rgba(11,17,32,.92);
         backdrop-filter: blur(10px); border-top: 1px solid rgba(255,255,255,.08);
-        box-shadow: 0 -4px 20px rgba(0,0,0,.4); }
-      #mobileCtaBar a { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
-        padding: .65rem .5rem; border-radius: 9999px; font-size: .8rem; font-weight: 600;
-        text-decoration: none; transition: transform .15s; }
+        box-shadow: 0 -4px 20px rgba(0,0,0,.4); align-items: center; }
+      #mobileCtaBar a { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+        padding: .65rem .4rem; border-radius: 9999px; font-size: .74rem; font-weight: 600;
+        text-decoration: none; transition: transform .15s; min-width: 0; }
       #mobileCtaBar a:active { transform: scale(.97); }
       #mobileCtaBar .cta-wa { background: #10b981; color: #fff; }
       #mobileCtaBar .cta-quote { background: linear-gradient(90deg,#06b6d4,#8b5cf6); color: #fff; }
-      #mobileCtaBar .cta-top { flex: 0 0 44px; width: 44px; height: 44px; display: none; align-items: center; justify-content: center;
+      #mobileCtaBar .cta-top { flex: 0 0 42px; width: 42px; height: 42px; display: none; align-items: center; justify-content: center;
         border-radius: 9999px; border: 1px solid rgba(6,182,212,.35); background: rgba(6,182,212,.08); color: #06b6d4;
         cursor: pointer; transition: transform .15s, background .2s, color .2s; padding: 0; }
       #mobileCtaBar .cta-top.is-visible { display: inline-flex; }
       #mobileCtaBar .cta-top:active { transform: scale(.97); background: rgba(6,182,212,.18); color: #fff; }
+      #mobileCtaBar .cta-icon-btn { flex: 0 0 42px; width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center;
+        border-radius: 9999px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05); color: #cbd5e1;
+        cursor: pointer; transition: transform .15s, background .2s, color .2s, border-color .2s; padding: 0; }
+      #mobileCtaBar .cta-icon-btn:active { transform: scale(.97); }
+      #mobileCtaBar .cta-sound { border-color: rgba(6,182,212,.28); color: #06b6d4; background: rgba(6,182,212,.08); }
+      #mobileCtaBar .cta-msg { border-color: rgba(139,92,246,.28); color: #c4b5fd; background: rgba(139,92,246,.10); }
       #scrollTopBtn { display: none !important; }
+      #soundToggleMobile { display: none !important; }
       body { padding-bottom: 72px; }
     }
     @media (prefers-reduced-motion: reduce) { #scrollTopBtn { transition: none; } }
@@ -4879,6 +4886,9 @@
   </button>
   <!-- Sticky mobile CTA -->
   <div id="mobileCtaBar" role="navigation" aria-label="Quick contact">
+    <button type="button" class="cta-icon-btn cta-sound" data-sound-toggle onclick="toggleScrollSound()" aria-pressed="false" aria-label="Toggle scroll sound" title="Toggle sound">
+      <i data-sound-icon class="fa-solid fa-volume-xmark"></i>
+    </button>
     <a class="cta-wa" href="https://wa.me/971526081576?text=Hello%20PrimeNet%2C%20I%20need%20a%20quote." target="_blank" rel="noopener noreferrer">
       <i class="fa-brands fa-whatsapp"></i> WhatsApp
     </a>
@@ -4888,6 +4898,9 @@
     <a class="cta-quote" href="#contact" onclick="document.getElementById('contact')?.scrollIntoView({behavior:'smooth'}); return false;">
       <i class="fa-solid fa-paper-plane"></i> Get Quote
     </a>
+    <button type="button" class="cta-icon-btn cta-msg" onclick="openModal()" aria-label="Send message" title="Send message">
+      <i class="fa-solid fa-envelope"></i>
+    </button>
   </div>
 
   <script>
