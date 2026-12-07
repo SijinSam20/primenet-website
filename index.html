@@ -2657,16 +2657,20 @@
       }
     }
 
-    // Close mobile menu when clicking outside
-    document.addEventListener('click', (e) => {
+    // Close mobile menu when clicking or scrolling outside
+    function closeMobileMenuIfOutside(e) {
       const menu = document.getElementById('mobileMenu');
       const btn = document.getElementById('menuBtn');
       if (!menu || !btn) return;
       const isOpen = menu.style.maxHeight && menu.style.maxHeight !== '0px';
       if (!isOpen) return;
-      if (menu.contains(e.target) || btn.contains(e.target)) return;
+      const target = e && e.target;
+      if (target && (menu.contains(target) || btn.contains(target))) return;
       toggleMobileMenu();
-    });
+    }
+    document.addEventListener('click', closeMobileMenuIfOutside);
+    window.addEventListener('scroll', closeMobileMenuIfOutside, { passive: true });
+    document.addEventListener('touchmove', closeMobileMenuIfOutside, { passive: true });
 
     /* ── Google reCAPTCHA v2 (optional bot protection) ── */
     function recaptchaEnabled() {
