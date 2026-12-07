@@ -850,18 +850,18 @@
   </style>
   <style>
     /* Scroll-to-top button */
-    #scrollTopBtn { position: fixed; right: 1.25rem; bottom: 5.5rem; z-index: 60;
-      width: 48px; height: 48px; border-radius: 9999px; border: 1px solid rgba(6,182,212,.5);
-      background: transparent; color: #06b6d4;
+    #scrollTopBtn { position: fixed; left: 50%; bottom: 1.5rem; z-index: 60;
+      width: 48px; height: 48px; border-radius: 9999px; border: 1px solid rgba(6,182,212,.3);
+      background: rgba(11,17,32,.12); color: rgba(6,182,212,.85);
       display: flex; align-items: center; justify-content: center; cursor: pointer;
-      opacity: 0; pointer-events: none; transform: translateY(12px);
+      opacity: 0; pointer-events: none; transform: translate(-50%, 12px);
       transition: opacity .25s, transform .25s, background .2s, color .2s, box-shadow .2s;
-      box-shadow: 0 4px 16px rgba(0,0,0,.25); backdrop-filter: blur(6px); }
-    #scrollTopBtn.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+      box-shadow: 0 4px 16px rgba(0,0,0,.12); backdrop-filter: blur(4px); }
+    #scrollTopBtn.is-visible { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
     #scrollTopBtn:hover { background: rgba(6,182,212,.15); color: #fff; border-color: rgba(6,182,212,.8);
-      transform: translateY(-3px); box-shadow: 0 8px 24px rgba(6,182,212,.45); }
+      transform: translate(-50%, -3px); box-shadow: 0 8px 24px rgba(6,182,212,.35); }
     #scrollTopBtn i { font-size: 1rem; }
-    #scrollTopBtn:hover { color: #06b6d4; border-color: rgba(6,182,212,.4); }
+    @media (max-width: 640px) { #scrollTopBtn { bottom: 5rem; } }
     /* Sticky mobile CTA bar */
     #mobileCtaBar { display: none; }
     @media (max-width: 640px) {
@@ -1883,114 +1883,30 @@
             </p>
           </div>
 
+          <!-- When careers are available, re-enable this button:
           <div class="flex items-center">
             <button onclick="handleCareerApply('General Application')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-white/5 border border-white/10 hover:border-cyan-400/50 hover:bg-white/10 px-6 py-3.5 text-sm font-semibold text-white transition-all cursor-pointer shadow-lg active:scale-95">
               <i class="fa-solid fa-paper-plane text-cyan-400"></i>
               <span>Drop General CV</span>
             </button>
           </div>
+          -->
         </div>
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-12 sm:mb-14">
-          <!-- Role 1 -->
-          <div class="group relative rounded-3xl p-[1px] bg-gradient-to-b from-cyan-400/30 via-white/5 to-transparent hover:from-cyan-400/80 hover:via-cyan-400/30 transition-all duration-500 flex flex-col justify-between">
-            <div class="relative h-full rounded-[23px] bg-slateCard/90 backdrop-blur-2xl p-6 sm:p-7 flex flex-col justify-between border border-white/5">
-              <div>
-                <div class="flex items-center justify-between mb-4 sm:mb-5">
-                  <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
-                    Full-Time &bull; Sharjah / Dubai
-                  </span>
-                  <span class="text-xs text-textSub/60 font-mono">ENG // 01</span>
-                </div>
-                <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors">
-                  Network & Systems Engineer
-                </h3>
-                <p class="text-textMain text-sm sm:text-base leading-relaxed mb-5 sm:mb-6">
-                  Deploy and configure enterprise Cisco/Fortinet switches, routers, VLAN topologies, and server room infrastructure across client sites in the UAE.
-                </p>
-                <div class="flex flex-wrap gap-1.5 sm:gap-2 mb-5 sm:mb-6">
-                  <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300">CCNA / CCNP</span>
-                  <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300">VLAN & Routing</span>
-                  <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300">UAE Driving License</span>
-                </div>
+        <div class="mb-12 sm:mb-14">
+          <div class="rounded-3xl p-[1px] bg-gradient-to-b from-cyan-400/25 via-white/5 to-transparent">
+            <div class="rounded-[23px] bg-slateCard/90 backdrop-blur-2xl border border-white/5 px-6 py-10 sm:px-10 sm:py-14 text-center">
+              <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.15)]">
+                <i class="fa-solid fa-briefcase text-xl"></i>
               </div>
-              <div class="pt-4 sm:pt-5 border-t border-white/5 flex items-center justify-between">
-                <button type="button" onclick="handleCareerApply('Network & Systems Engineer')" class="text-xs sm:text-sm font-bold text-cyan-400 hover:text-white transition-colors cursor-pointer flex items-center gap-1.5 sm:gap-2 group/btn">
-                  <span>Apply Now</span>
-                  <i class="fa-solid fa-arrow-right text-xs group-hover/btn:translate-x-1 transition-transform"></i>
-                </button>
-                <a href="https://wa.me/971526081576?text=Hello%20PrimeNet%20HR,%20I'm%20applying%20for%20the%20Network%20%26%20Systems%20Engineer%20role." target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500 hover:text-white flex items-center justify-center transition-all shadow-sm" title="Apply via WhatsApp HR">
-                  <i class="fa-brands fa-whatsapp text-sm"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Role 2 -->
-          <div class="group relative rounded-3xl p-[1px] bg-gradient-to-b from-accentCyan/30 via-white/5 to-transparent hover:from-accentCyan/80 hover:via-accentCyan/30 transition-all duration-500 flex flex-col justify-between">
-            <div class="relative h-full rounded-[23px] bg-slateCard/90 backdrop-blur-2xl p-6 sm:p-7 flex flex-col justify-between border border-white/5">
-              <div>
-                <div class="flex items-center justify-between mb-4 sm:mb-5">
-                  <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-accentCyan/10 border border-accentCyan/30 text-accentCyan">
-                    Full-Time &bull; UAE On-site
-                  </span>
-                  <span class="text-xs text-textSub/60 font-mono">SEC // 02</span>
-                </div>
-                <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors">
-                  ELV / CCTV & Security Technician
-                </h3>
-                <p class="text-textMain text-sm sm:text-base leading-relaxed mb-5 sm:mb-6">
-                  Installation, cabling, and calibration of SIRA-compliant IP CCTV, biometric access speed gates, and central surveillance control stations.
-                </p>
-                <div class="flex flex-wrap gap-1.5 sm:gap-2 mb-5 sm:mb-6">
-                  <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300">Hikvision / Dahua</span>
-                  <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300">Biometrics / ZKTeco</span>
-                  <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300">SIRA Familiarity</span>
-                </div>
-              </div>
-              <div class="pt-4 sm:pt-5 border-t border-white/5 flex items-center justify-between">
-                <button type="button" onclick="handleCareerApply('ELV / CCTV & Security Technician')" class="text-xs sm:text-sm font-bold text-accentCyan hover:text-white transition-colors cursor-pointer flex items-center gap-1.5 sm:gap-2 group/btn">
-                  <span>Apply Now</span>
-                  <i class="fa-solid fa-arrow-right text-xs group-hover/btn:translate-x-1 transition-transform"></i>
-                </button>
-                <a href="https://wa.me/971526081576?text=Hello%20PrimeNet%20HR,%20I'm%20applying%20for%20the%20ELV%20CCTV%20Security%20Technician%20role." target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500 hover:text-white flex items-center justify-center transition-all shadow-sm" title="Apply via WhatsApp HR">
-                  <i class="fa-brands fa-whatsapp text-sm"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Role 3 -->
-          <div class="group relative rounded-3xl p-[1px] bg-gradient-to-b from-accentCyan/30 via-white/5 to-transparent hover:from-accentCyan/80 hover:via-accentCyan/30 transition-all duration-500 flex flex-col justify-between md:col-span-2 lg:col-span-1">
-            <div class="relative h-full rounded-[23px] bg-slateCard/90 backdrop-blur-2xl p-6 sm:p-7 flex flex-col justify-between border border-white/5">
-              <div>
-                <div class="flex items-center justify-between mb-4 sm:mb-5">
-                  <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-accentCyan/10 border border-accentCyan/30 text-accentCyan">
-                    Full-Time &bull; B2B Enterprise Sales
-                  </span>
-                  <span class="text-xs text-textSub/60 font-mono">SLS // 03</span>
-                </div>
-                <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2 group-hover:text-accentCyan transition-colors">
-                  IT Hardware Sales Executive
-                </h3>
-                <p class="text-textMain text-sm sm:text-base leading-relaxed mb-5 sm:mb-6">
-                  Drive B2B enterprise procurement, bulk hardware distribution, and client relationships across servers, laptops, and networking products in the Emirates.
-                </p>
-                <div class="flex flex-wrap gap-1.5 sm:gap-2 mb-5 sm:mb-6">
-                  <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300">B2B IT Sales</span>
-                  <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300">Client Portfolio</span>
-                  <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300">Negotiation</span>
-                </div>
-              </div>
-              <div class="pt-4 sm:pt-5 border-t border-white/5 flex items-center justify-between">
-                <button type="button" onclick="handleCareerApply('IT Hardware Sales Executive')" class="text-xs sm:text-sm font-bold text-accentCyan hover:text-white transition-colors cursor-pointer flex items-center gap-1.5 sm:gap-2 group/btn">
-                  <span>Apply Now</span>
-                  <i class="fa-solid fa-arrow-right text-xs group-hover/btn:translate-x-1 transition-transform"></i>
-                </button>
-                <a href="https://wa.me/971526081576?text=Hello%20PrimeNet%20HR,%20I'm%20applying%20for%20the%20IT%20Hardware%20Sales%20Executive%20role." target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500 hover:text-white flex items-center justify-center transition-all shadow-sm" title="Apply via WhatsApp HR">
-                  <i class="fa-brands fa-whatsapp text-sm"></i>
-                </a>
-              </div>
+              <p class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-textSub mb-4">
+                <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+                Careers Update
+              </p>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">Currently No Openings</h3>
+              <p class="text-textMain text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+                We don't have any open positions at the moment. Please check back soon for future opportunities.
+              </p>
             </div>
           </div>
         </div>
