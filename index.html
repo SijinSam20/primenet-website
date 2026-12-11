@@ -860,6 +860,30 @@
     [dir="rtl"] .brand-marquee-track { animation-direction: reverse; }
     .lang-btn { padding: .25rem .5rem; border-radius: 9999px; font-size: 11px; font-weight: 700; transition: all .2s; color: rgba(148,163,184,1); }
     .lang-btn.is-active { background: linear-gradient(90deg,#06b6d4,#8b5cf6); color: #fff; }
+
+    /* Mobile-only contact strip at the very top */
+    #topContactBar {
+      display: flex; align-items: center; justify-content: center;
+      gap: .9rem; height: 2rem; padding: 0 1rem;
+      font-size: 11px; font-weight: 600;
+      color: rgb(var(--c-text-sub));
+      background: rgb(var(--c-slate-deep) / .6);
+      border-bottom: 1px solid rgb(var(--c-glass) / .08);
+      white-space: nowrap;
+    }
+    #topContactBar a {
+      display: inline-flex; align-items: center; gap: .4rem;
+      color: inherit; text-decoration: none; transition: color .2s;
+    }
+    #topContactBar a:hover { color: rgb(var(--c-cyan)); }
+    #topContactBar .sep { width: 1px; height: 12px; background: rgb(var(--c-glass) / .15); }
+    #topContactBar i { font-size: 10px; color: rgb(var(--c-cyan)); }
+    @media (max-width: 380px) { #topContactBar { font-size: 10px; gap: .55rem; padding: 0 .5rem; } }
+    @media (min-width: 1024px) { #topContactBar { display: none; } }
+    /* Keep anchor targets below the taller mobile header */
+    @media (max-width: 1023px) { html { scroll-padding-top: 6.5rem; } }
+    /* The strip makes the fixed header taller on phones */
+    @media (max-width: 639px) { #heroContent { padding-top: 7rem; } }
   </style>
   <style>
     /* Scroll-to-top button */
@@ -1196,6 +1220,16 @@
 
   <!-- Header & Navigation -->
   <header id="navbar" class="glass-layer fixed top-0 left-0 w-full z-50 bg-slateDeep/70 border-b border-white/[0.06] transition-all duration-300">
+    <!-- Mobile-only contact strip at the very top -->
+    <div id="topContactBar">
+      <a href="tel:+971526998801" aria-label="Call PrimeNet Solutions">
+        <i class="fa-solid fa-phone" aria-hidden="true"></i> +971 52 699 8801
+      </a>
+      <span class="sep" aria-hidden="true"></span>
+      <a href="mailto:info@primenetsolutions.ae" aria-label="Email PrimeNet Solutions">
+        <i class="fa-solid fa-envelope" aria-hidden="true"></i> info@primenetsolutions.ae
+      </a>
+    </div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
       <nav class="flex items-center justify-between h-16 sm:h-20" aria-label="Main Navigation">
         <a href="#hero" class="flex items-center shrink-0 mr-auto group" aria-label="PrimeNet Home">
@@ -1328,7 +1362,7 @@
         <div id="heroAura" class="hero-aura" aria-hidden="true"><span></span></div>
       </div>
 
-      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-24 sm:pt-32 pb-24 sm:pb-28 w-full flex flex-col justify-between min-h-[80vh] sm:min-h-[85vh]">
+      <div id="heroContent" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-24 sm:pt-32 pb-24 sm:pb-28 w-full flex flex-col justify-between min-h-[80vh] sm:min-h-[85vh]">
         <!-- Carousel Container with touch gestures -->
         <div id="heroCarousel" class="relative overflow-visible w-full touch-pan-y">
           
