@@ -12,8 +12,16 @@
   <meta name="geo.placename" content="Sharjah, United Arab Emirates" />
   <meta name="geo.position" content="25.3199;55.4585" />
   <meta name="ICBM" content="25.3199, 55.4585" />
-  <meta name="theme-color" content="#0b1120" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#f7f9fc" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    /* Apply the saved theme before first paint (light is the default). */
+    (function () {
+      try {
+        if (localStorage.getItem('pns-theme') !== 'dark') document.documentElement.classList.add('light');
+      } catch (e) { document.documentElement.classList.add('light'); }
+    })();
+  </script>
   <link rel="canonical" href="https://primenetsolutions.ae/" />
 
   <!-- Social sharing (WhatsApp / LinkedIn / X) -->
@@ -940,6 +948,206 @@
     }
     @media (prefers-reduced-motion: reduce) { #scrollTopBtn { transition: none; } #fabMenu, #fabMenu > * { transition: none !important; } #fabToggle { animation: none !important; } }
   </style>
+  <style>
+    /* ═══════════════════════════════════════════════════════════════
+       LIGHT THEME
+       `light` on <html> switches the palette (it is the default).
+       Removing the class restores the original dark design.
+       Every rule is scoped, so dark mode keeps its exact look.
+       ═══════════════════════════════════════════════════════════════ */
+
+    /* Design tokens: Tailwind colors built on these variables
+       (bg-slateDeep, text-textMain, …) follow automatically,
+       including their opacity variants. */
+    html.light {
+      color-scheme: light;
+      --c-slate-deep: 247 249 252;
+      --c-slate-mid: 241 245 249;
+      --c-slate-card: 255 255 255;
+      --c-text-main: 15 23 42;
+      --c-text-sub: 71 85 105;
+      --c-glass: 15 23 42;
+      /* Accents are deepened so accent text and white-on-accent
+         buttons keep their contrast on the light canvas. */
+      --c-cyan: 14 116 144;
+      --c-violet: 109 40 217;
+      --c-mint: 4 120 87;
+    }
+    html.light ::selection { background: rgba(6, 182, 212, .25); color: #0f172a; }
+
+    /* ---------- Text: literal whites and light accents ---------- */
+    html.light .text-white { color: #0f172a; }
+    html.light .text-white\/70 { color: #475569; }
+    html.light .text-white\/80 { color: #334155; }
+    html.light .text-slate-300 { color: #334155; }
+    html.light .text-cyan-300 { color: #155e75; }
+    html.light .text-cyan-400 { color: #0e7490; }
+    html.light .text-emerald-300 { color: #047857; }
+    html.light .text-emerald-400 { color: #047857; }
+    html.light .text-amber-300 { color: #92400e; }
+    html.light .text-amber-400 { color: #b45309; }
+    html.light .text-sky-400 { color: #0369a1; }
+    html.light .text-red-400 { color: #dc2626; }
+    html.light .text-violet-300 { color: #6d28d9; }
+    html.light .text-rose-300 { color: #be123c; }
+
+    /* Faint captions and placeholders gain weight on light */
+    html.light .text-textSub\/60 { color: #475569; }
+    html.light .text-textSub\/50 { color: #475569; }
+    html.light .text-textSub\/70 { color: #334155; }
+
+    html.light .hover\:text-white:hover { color: #0f172a; }
+    html.light .hover\:text-cyan-300:hover { color: #155e75; }
+    html.light .hover\:text-red-400:hover { color: #b91c1c; }
+    html.light .group:hover .group-hover\:text-white { color: #0f172a; }
+    html.light .group:hover .group-hover\:text-cyan-300 { color: #0e7490; }
+    html.light .group:hover .group-hover\:text-cyan-400 { color: #0891b2; }
+    html.light .group:hover .group-hover\:text-amber-300 { color: #92400e; }
+
+    /* Keep white type on saturated accent fills (gradient buttons,
+       WhatsApp green, colored icon tiles, the toast). */
+    html.light .text-white:is([class~="from-accentCyan"], [class~="from-cyan-500"], [class~="from-emerald-500"], [class~="from-red-500"], [class~="bg-emerald-500"], [class~="bg-cyan-500"], [class~="bg-slate-700"], [class~="bg-slate-900/95"]),
+    html.light :is([class~="from-accentCyan"], [class~="from-cyan-500"], [class~="from-emerald-500"], [class~="from-red-500"], [class~="bg-emerald-500"], [class~="bg-cyan-500"], [class~="bg-slate-700"], [class~="bg-slate-900/95"]) .text-white { color: #fff; }
+    html.light [class~="from-accentCyan"] .text-white\/80 { color: rgba(255, 255, 255, .85); }
+    html.light [class~="from-accentCyan"] .hover\:text-white:hover { color: #fff; }
+    html.light .hover\:text-white:is([class~="hover:bg-emerald-500"], [class~="hover:bg-cyan-500"], [class~="hover:bg-rose-500"], [class~="hover:bg-accentViolet"]):hover { color: #fff; }
+
+    /* Badges over photos keep white type */
+    html.light .text-white\/70[class*="bg-black"] { color: rgba(255, 255, 255, .85); }
+
+    /* Hero device illustrations are dark hardware: keep their palette */
+    html.light [data-hero-tilt] .text-white { color: #fff; }
+    html.light [data-hero-tilt] .text-cyan-300 { color: #67e8f9; }
+    html.light [data-hero-tilt] .text-emerald-400 { color: #34d399; }
+    html.light [data-hero-tilt] .text-amber-400 { color: #fbbf24; }
+    html.light [data-hero-tilt] .text-accentMint { color: #34d399; }
+
+    /* ---------- Borders ---------- */
+    html.light .border-white\/5 { border-color: rgba(15, 23, 42, .08); }
+    html.light .border-white\/10 { border-color: rgba(15, 23, 42, .12); }
+    html.light .border-white\/20 { border-color: rgba(15, 23, 42, .16); }
+    html.light .border-white\/25 { border-color: rgba(15, 23, 42, .18); }
+    html.light .border-white\/\[0\.06\] { border-color: rgba(15, 23, 42, .10); }
+    /* …inside gradient headers they count again */
+    html.light [class~="from-accentCyan"] .border-white\/25 { border-color: rgba(255, 255, 255, .35); }
+
+    /* ---------- Surfaces ---------- */
+    html.light .bg-white\/5 { background-color: rgba(15, 23, 42, .045); }
+    html.light .bg-white\/10 { background-color: rgba(15, 23, 42, .07); }
+    html.light .bg-white\/15 { background-color: rgba(15, 23, 42, .09); }
+    html.light .bg-white\/20 { background-color: rgba(15, 23, 42, .12); }
+    html.light .bg-white\/30 { background-color: rgba(15, 23, 42, .22); }
+    html.light .bg-white\/\[0\.02\] { background-color: rgba(15, 23, 42, .02); }
+    html.light .bg-white\/\[0\.03\] { background-color: rgba(15, 23, 42, .03); }
+    html.light .bg-white\/\[0\.04\] { background-color: rgba(15, 23, 42, .04); }
+    html.light .bg-white { background-color: #0f172a; }
+    html.light .hover\:bg-white\/5:hover { background-color: rgba(15, 23, 42, .05); }
+    html.light .hover\:bg-white\/10:hover { background-color: rgba(15, 23, 42, .08); }
+    html.light .hover\:bg-white\/20:hover { background-color: rgba(15, 23, 42, .12); }
+    html.light [class~="from-accentCyan"] .bg-white\/10 { background-color: rgba(255, 255, 255, .16); }
+    html.light [class~="from-accentCyan"] .bg-white\/15 { background-color: rgba(255, 255, 255, .18); }
+    html.light [class~="from-accentCyan"] .bg-white\/20 { background-color: rgba(255, 255, 255, .25); }
+    html.light [class~="from-accentCyan"] .hover\:bg-white\/20:hover { background-color: rgba(255, 255, 255, .28); }
+
+    /* 1px gradient rims drawn with white */
+    html.light .via-white\/5 {
+      --tw-gradient-stops: var(--tw-gradient-from), rgba(15, 23, 42, .06) var(--tw-gradient-via-position), var(--tw-gradient-to);
+    }
+
+    /* Dotted texture overlays */
+    html.light [class*="radial-gradient(#ffffff05"] {
+      background-image: radial-gradient(rgba(15, 23, 42, .08) 1px, transparent 1px) !important;
+    }
+
+    /* ---------- Custom components ---------- */
+    html.light .glass-layer {
+      background: rgba(255, 255, 255, .82);
+      border-color: rgba(15, 23, 42, .08);
+      box-shadow: 0 8px 32px rgba(15, 23, 42, .08), inset 0 1px 0 rgba(255, 255, 255, .7);
+    }
+    html.light .glass-layer-deep {
+      background: rgba(255, 255, 255, .55);
+      border-color: rgba(15, 23, 42, .08);
+      box-shadow: 0 12px 48px rgba(15, 23, 42, .12), inset 0 1px 0 rgba(255, 255, 255, .6);
+    }
+    html.light .premium-nav-item::before {
+      background: radial-gradient(circle at center, rgba(15, 23, 42, .06) 0%, transparent 70%);
+    }
+    html.light .premium-nav-item:hover { color: #0f172a !important; }
+    html.light .premium-nav-item.active-nav { color: #0f172a !important; background: rgba(15, 23, 42, .05); }
+    html.light .mobile-nav-link:hover { background: rgba(15, 23, 42, .05); }
+    html.light .tilt-card:hover .tilt-card-inner {
+      border-color: rgba(15, 23, 42, .16);
+      box-shadow: inset 0 1px 0 rgba(15, 23, 42, .05);
+    }
+    html.light .scroll-progress-track { background: rgba(15, 23, 42, .07); }
+    html.light #chatMessages,
+    html.light #contactModal .overflow-y-auto { scrollbar-color: rgba(15, 23, 42, .22) transparent; }
+    html.light #chatMessages::-webkit-scrollbar-thumb,
+    html.light #contactModal .overflow-y-auto::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, .22); }
+    html.light #chatMessages::-webkit-scrollbar-thumb:hover,
+    html.light #contactModal .overflow-y-auto::-webkit-scrollbar-thumb:hover { background: rgba(15, 23, 42, .35); }
+
+    html.light #preloader {
+      background:
+        radial-gradient(60% 50% at 50% 42%, rgba(6, 182, 212, .12) 0%, rgba(247, 249, 252, 0) 70%),
+        radial-gradient(45% 40% at 70% 75%, rgba(139, 92, 246, .10) 0%, rgba(247, 249, 252, 0) 70%),
+        #f7f9fc;
+    }
+    html.light .pl-track { background: rgba(15, 23, 42, .10); }
+
+    html.light .magnetic-cursor { mix-blend-mode: normal; }
+    html.light .cursor-label { color: rgba(15, 23, 42, .85); text-shadow: 0 1px 6px rgba(255, 255, 255, .9); }
+
+    html.light #scrollTopBtn {
+      background: rgba(255, 255, 255, .72);
+      color: #0e7490;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, .12);
+    }
+    html.light #scrollTopBtn:hover {
+      background: rgba(6, 182, 212, .15);
+      color: #164e63;
+      border-color: rgba(6, 182, 212, .8);
+      box-shadow: 0 8px 24px rgba(6, 182, 212, .25);
+    }
+
+    html.light #mobileCtaBar {
+      background: rgba(255, 255, 255, .92);
+      border-top-color: rgba(15, 23, 42, .08);
+      box-shadow: 0 -4px 20px rgba(15, 23, 42, .12);
+    }
+    html.light #mobileCtaBar .cta-icon-btn { border-color: rgba(15, 23, 42, .12); background: rgba(15, 23, 42, .05); color: #475569; }
+    html.light #mobileCtaBar .cta-msg { border-color: rgba(139, 92, 246, .3); color: #6d28d9; background: rgba(139, 92, 246, .08); }
+    html.light #mobileCtaBar .cta-top:active { color: #164e63; }
+
+    html.light #fabToggle.lottie-active.fab-menu-open::before {
+      background: rgba(255, 255, 255, .7);
+      border-color: rgba(15, 23, 42, .14);
+    }
+
+    html.light .lang-btn { color: #475569; }
+    html.light .text-accentCyan { color: #155e75; }
+    html.light .text-accentCyan\/80 { color: rgba(21, 94, 117, .95); }
+    html.light .lang-btn.is-active { background: linear-gradient(90deg, #0e7490, #6d28d9); }
+    html.light #mobileCtaBar .cta-wa { background: #047857; }
+    html.light #mobileCtaBar .cta-quote { background: linear-gradient(90deg, #0e7490, #6d28d9); }
+
+    /* Gold accent headings: deeper gold for contrast on light.
+       Use background-image (longhand) so background-clip: text survives. */
+    html.light .heading-accent {
+      background-image: linear-gradient(135deg, #b45309 0%, #d97706 45%, #92400e 100%);
+      filter: drop-shadow(0 2px 10px rgba(217, 119, 6, .18));
+    }
+    html.light .gold-heading {
+      background-image: linear-gradient(135deg, #b45309 0%, #d97706 40%, #78350f 100%);
+      filter: drop-shadow(0 2px 6px rgba(180, 83, 9, .25));
+    }
+
+    /* Ambient glows read as haze on a light canvas: tone them down */
+    html.light .mesh-glow-1, html.light .mesh-glow-2, html.light .mesh-glow-3 { opacity: .5; }
+    html.light [style*="heroTextGlow"] { animation: none !important; }
+    html.light .hero-aura { opacity: 0 !important; }
+  </style>
 </head>
 
 <body class="bg-slateDeep text-textMain font-sans antialiased selection:bg-accentCyan/30 selection:text-white overflow-x-hidden">
@@ -1046,6 +1254,9 @@
             <button type="button" data-lang="en" onclick="setLang('en')" class="lang-btn" aria-pressed="true" data-no-i18n>EN</button>
             <button type="button" data-lang="ar" onclick="setLang('ar')" class="lang-btn" aria-pressed="false" data-no-i18n>عربى</button>
           </div>
+          <button type="button" data-theme-toggle onclick="toggleTheme()" class="ml-1 inline-flex items-center justify-center w-8 h-8 lg:w-9 lg:h-9 rounded-full border border-white/10 bg-white/5 text-textSub hover:text-white hover:border-accentCyan/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-accentCyan/60 transition-colors cursor-pointer shrink-0" aria-pressed="true" aria-label="Switch theme" title="Switch theme">
+            <i data-theme-icon class="fa-solid fa-sun text-[11px] text-accentCyan"></i>
+          </button>
           <button type="button" id="soundToggle" data-sound-toggle onclick="toggleScrollSound()" class="ml-1 inline-flex items-center justify-center w-8 h-8 lg:w-9 lg:h-9 rounded-full border border-white/10 bg-white/5 text-textSub hover:text-white hover:border-accentCyan/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-accentCyan/60 transition-colors cursor-pointer shrink-0" aria-pressed="false" aria-label="Enable scroll sound" title="Enable scroll sound">
             <i data-sound-icon class="fa-solid fa-volume-high text-[11px] text-accentCyan"></i>
           </button>
@@ -1072,6 +1283,13 @@
             <button type="button" data-lang="en" onclick="setLang('en')" class="lang-btn border border-white/10" aria-pressed="true" data-no-i18n>English</button>
             <button type="button" data-lang="ar" onclick="setLang('ar')" class="lang-btn border border-white/10" aria-pressed="false" data-no-i18n>العربية</button>
           </div>
+          <button type="button" data-theme-toggle onclick="toggleTheme()" class="w-full flex items-center justify-between rounded-full border border-white/10 bg-white/5 px-4 py-2.5 mb-2 text-xs font-semibold text-textSub hover:text-white transition-colors cursor-pointer" aria-pressed="true" aria-label="Switch theme">
+            <span class="flex items-center gap-2.5">
+              <i data-theme-icon class="fa-solid fa-sun text-[11px] text-accentCyan"></i>
+              <span data-theme-label>Light theme</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-wider text-textSub/60">Switch</span>
+          </button>
           <button type="button" data-sound-toggle onclick="toggleScrollSound()" class="w-full flex items-center justify-between rounded-full border border-white/10 bg-white/5 px-4 py-2.5 mb-2 text-xs font-semibold text-textSub hover:text-white transition-colors cursor-pointer" aria-pressed="false" aria-label="Enable scroll sound">
             <span class="flex items-center gap-2.5">
               <span class="relative flex h-2 w-2">
@@ -5031,6 +5249,40 @@
         document.documentElement.scrollTop = 0;
         document.body.scrollTop = 0;
       });
+    })();
+  </script>
+
+  <script>
+    /* Light / dark theme switch (the choice is remembered). */
+    (function () {
+      var root = document.documentElement;
+      var media = document.querySelector('meta[name="theme-color"]');
+
+      function isLight() { return root.classList.contains('light'); }
+
+      function render() {
+        var light = isLight();
+        document.querySelectorAll('[data-theme-icon]').forEach(function (el) {
+          el.classList.toggle('fa-sun', light);
+          el.classList.toggle('fa-moon', !light);
+        });
+        document.querySelectorAll('[data-theme-label]').forEach(function (el) {
+          el.textContent = light ? 'Light theme' : 'Dark theme';
+        });
+        document.querySelectorAll('[data-theme-toggle]').forEach(function (el) {
+          el.setAttribute('aria-pressed', light ? 'true' : 'false');
+          el.setAttribute('title', light ? 'Switch to dark theme' : 'Switch to light theme');
+        });
+        if (media) media.setAttribute('content', light ? '#f7f9fc' : '#0b1120');
+      }
+
+      window.toggleTheme = function () {
+        root.classList.toggle('light');
+        try { localStorage.setItem('pns-theme', isLight() ? 'light' : 'dark'); } catch (e) {}
+        render();
+      };
+
+      render();
     })();
   </script>
 </body>
