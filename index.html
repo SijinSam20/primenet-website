@@ -861,8 +861,7 @@
     .lang-btn { padding: .25rem .5rem; border-radius: 9999px; font-size: 11px; font-weight: 700; transition: all .2s; color: rgba(148,163,184,1); }
     .lang-btn.is-active { background: linear-gradient(90deg,#06b6d4,#8b5cf6); color: #fff; }
 
-    /* Mobile-only contact strip at the very top */
-    #topContactBar {
+    /* Mobile-only contact strip at the very top */    #topContactBar {
       display: flex; align-items: center; justify-content: center;
       gap: .9rem; height: 2rem; padding: 0 1rem;
       font-size: 11px; font-weight: 600;
@@ -884,6 +883,9 @@
     @media (max-width: 1023px) { html { scroll-padding-top: 6.5rem; } }
     /* The strip makes the fixed header taller on phones */
     @media (max-width: 639px) { #heroContent { padding-top: 7rem; } }
+    /* Footer: the brand block spans the full row, so Navigation and
+       Social sit side by side on phones as they do on larger screens */
+    #site-footer .footer-brand { grid-column: span 2 / span 2; }
   </style>
   <style>
     /* Scroll-to-top button */
@@ -2463,8 +2465,8 @@
   <!-- Footer -->
   <footer id="site-footer" class="bg-slateDeep border-t border-white/5 pt-12 sm:pt-16 pb-8 safe-bottom">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-12 mb-10 sm:mb-12">
-        <div class="sm:col-span-2">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-12 mb-10 sm:mb-12">
+        <div class="footer-brand">
           <a href="#hero" class="inline-block mb-4 sm:mb-5" aria-label="PrimeNet Home">
             <picture>
         <source srcset="logo/PNS_Logo.webp" type="image/webp" />
