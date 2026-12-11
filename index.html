@@ -15,11 +15,10 @@
   <meta name="theme-color" content="#f7f9fc" />
   <meta name="color-scheme" content="light dark" />
   <script>
-    /* Apply the saved theme before first paint (light is the default). */
+    /* Follow the device (OS) theme before first paint. */
     (function () {
-      try {
-        if (localStorage.getItem('pns-theme') !== 'dark') document.documentElement.classList.add('light');
-      } catch (e) { document.documentElement.classList.add('light'); }
+      var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      if (!mq || !mq.matches) document.documentElement.classList.add('light');
     })();
   </script>
   <link rel="canonical" href="https://primenetsolutions.ae/" />
@@ -5320,10 +5319,13 @@
   </script>
 
   <script>
-    /* Light / dark theme switch (the choice is remembered). */
+    /* Theme: the site always follows the device (OS) theme. The toggle is a
+       temporary switch for this visit; a device theme change re-applies. */
     (function () {
       var root = document.documentElement;
       var media = document.querySelector('meta[name="theme-color"]');
+      var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      try { localStorage.removeItem('pns-theme'); } catch (e) {}
 
       function isLight() { return root.classList.contains('light'); }
 
@@ -5345,9 +5347,19 @@
 
       window.toggleTheme = function () {
         root.classList.toggle('light');
-        try { localStorage.setItem('pns-theme', isLight() ? 'light' : 'dark'); } catch (e) {}
         render();
       };
+
+      function syncToDevice() {
+        if (!mq) return;
+        root.classList.toggle('light', !mq.matches);
+        render();
+      }
+
+      if (mq) {
+        if (mq.addEventListener) mq.addEventListener('change', syncToDevice);
+        else if (mq.addListener) mq.addListener(syncToDevice);
+      }
 
       render();
     })();
