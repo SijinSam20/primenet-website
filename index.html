@@ -1302,7 +1302,7 @@
             <button type="button" data-lang="ar" onclick="setLang('ar')" class="lang-btn" aria-pressed="false" data-no-i18n>عربى</button>
           </div>
           <button type="button" data-theme-toggle onclick="toggleTheme()" class="ml-1 inline-flex items-center justify-center w-8 h-8 lg:w-9 lg:h-9 rounded-full border border-white/10 bg-white/5 text-textSub hover:text-white hover:border-accentCyan/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-accentCyan/60 transition-colors cursor-pointer shrink-0" aria-pressed="true" aria-label="Switch theme" title="Switch theme">
-            <i data-theme-icon class="fa-solid fa-moon text-[11px] text-accentCyan"></i>
+            <i data-theme-icon class="fa-solid fa-circle-half-stroke text-[11px] text-accentCyan"></i>
           </button>
           <button type="button" id="soundToggle" data-sound-toggle onclick="toggleScrollSound()" class="ml-1 inline-flex items-center justify-center w-8 h-8 lg:w-9 lg:h-9 rounded-full border border-white/10 bg-white/5 text-textSub hover:text-white hover:border-accentCyan/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-accentCyan/60 transition-colors cursor-pointer shrink-0" aria-pressed="false" aria-label="Enable scroll sound" title="Enable scroll sound">
             <i data-sound-icon class="fa-solid fa-volume-high text-[11px] text-accentCyan"></i>
@@ -1332,7 +1332,7 @@
           </div>
           <button type="button" data-theme-toggle onclick="toggleTheme()" class="w-full flex items-center justify-between rounded-full border border-white/10 bg-white/5 px-4 py-2.5 mb-2 text-xs font-semibold text-textSub hover:text-white transition-colors cursor-pointer" aria-pressed="true" aria-label="Switch theme">
             <span class="flex items-center gap-2.5">
-              <i data-theme-icon class="fa-solid fa-moon text-[11px] text-accentCyan"></i>
+              <i data-theme-icon class="fa-solid fa-circle-half-stroke text-[11px] text-accentCyan"></i>
               <span data-theme-label>Switch to dark theme</span>
             </span>
             <span class="text-[10px] uppercase tracking-wider text-textSub/60">Theme</span>
@@ -5331,11 +5331,6 @@
 
       function render() {
         var light = isLight();
-        /* The icon shows the theme the button switches to */
-        document.querySelectorAll('[data-theme-icon]').forEach(function (el) {
-          el.classList.toggle('fa-moon', light);
-          el.classList.toggle('fa-sun', !light);
-        });
         document.querySelectorAll('[data-theme-label]').forEach(function (el) {
           el.textContent = light ? 'Switch to dark theme' : 'Switch to light theme';
         });
