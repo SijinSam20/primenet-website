@@ -1088,6 +1088,11 @@
     /* xl:block isn't in the compiled utilities (it was unused at build
        time) — define it for the header Brochure link */
     @media (min-width: 1280px) { .xl\:block { display: block; } }
+    /* Careers openings card: explicit padding (py-7/py-8 utilities are
+       not in the compiled CSS, which squeezed the card vertically) */
+    .careers-openings-card { padding: 2.75rem 1.5rem; }
+    @media (min-width: 640px) { .careers-openings-card { padding: 3.25rem 2.5rem; } }
+
     /* Chat launcher: shift the Lottie's bright cyan disc toward brand blue */
     #fabLottie svg { filter: hue-rotate(28deg) saturate(1.15); }
     /* Product-card WhatsApp icon buttons (w-[52px] is not in the compiled
@@ -2310,12 +2315,12 @@
 
         <div class="mb-12 sm:mb-14 max-w-3xl mx-auto">
           <div class="rounded-3xl p-[1px] bg-gradient-to-b from-cyan-400/25 via-white/5 to-transparent">
-            <div class="rounded-[23px] bg-slateCard/90 backdrop-blur-2xl border border-white/5 px-6 py-7 sm:px-8 sm:py-8 flex flex-col sm:flex-row items-center gap-5 sm:gap-6 text-center sm:text-left">
+            <div class="careers-openings-card rounded-[23px] bg-slateCard/90 backdrop-blur-2xl border border-white/5 flex flex-col sm:flex-row items-center gap-6 sm:gap-8 text-center sm:text-left">
               <div class="shrink-0 flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.15)]">
                 <i class="fa-solid fa-briefcase text-2xl"></i>
               </div>
               <div class="flex-1 min-w-0">
-                <p class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-textSub mb-3">
+                <p class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-textSub mb-4">
                   <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
                   Careers Update
                 </p>
