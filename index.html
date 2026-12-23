@@ -3318,7 +3318,9 @@
           chatWindow.classList.add('scale-100', 'opacity-100');
         });
         const input = document.getElementById('chatInput');
-        if (input) { input.focus(); }
+        // On mobile the chat opens full screen — don't auto-focus, or the
+        // keyboard pops up and shrinks the layout before the user taps.
+        if (input && !window.matchMedia('(max-width: 639px)').matches) { input.focus({ preventScroll: true }); }
       } else {
         chatWindow.classList.remove('scale-100', 'opacity-100');
         chatWindow.classList.add('scale-95', 'opacity-0');
