@@ -64,7 +64,7 @@
   <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin integrity="sha384-bkcB7e1rvHdmNnhkhQO4nuNk9I0RiTPMW8QUEuAB43yV0a+pj+4wcq0TqdEjkAG0" />
 
   <!-- Only the weights the page actually renders (400–800) -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous" />
   <script type="text/javascript">
     (function(){
@@ -612,14 +612,14 @@
        RGB triplets so Tailwind's alpha modifiers (e.g. text-textMain/90) work. */
     :root {
       color-scheme: dark;
-      --c-slate-deep: 11 17 32;
-      --c-slate-mid: 15 23 42;
-      --c-slate-card: 17 24 39;
+      --c-slate-deep: 8 22 43;
+      --c-slate-mid: 11 31 58;
+      --c-slate-card: 15 42 74;
       --c-text-main: 248 250 252;
-      --c-text-sub: 148 163 184;
+      --c-text-sub: 156 178 205;
       --c-glass: 255 255 255;
-      --c-cyan: 6 182 212;
-      --c-violet: 139 92 246;
+      --c-cyan: 96 165 250;
+      --c-violet: 249 115 22;
       --c-mint: 52 211 153;
     }
     /* Keep native surfaces (scrollbars, form controls) dark. */
@@ -872,8 +872,8 @@
       transition: height .3s ease, opacity .25s ease, border-color .3s ease;
     }
     html:not(.light) #topContactBar {
-      color: #94a3b8;
-      background: rgba(11, 17, 32, .92);
+      color: #9db4d4;
+      background: rgba(8, 22, 43, .92);
       border-bottom-color: rgba(255, 255, 255, .08);
     }
     /* Collapse out of view once the page is scrolled */
@@ -882,12 +882,12 @@
       display: inline-flex; align-items: center; gap: .4rem;
       color: inherit; text-decoration: none; transition: color .2s;
     }
-    #topContactBar a:hover { color: #0e7490; }
-    html:not(.light) #topContactBar a:hover { color: #22d3ee; }
+    #topContactBar a:hover { color: #1d4ed8; }
+    html:not(.light) #topContactBar a:hover { color: #7dd3fc; }
     #topContactBar .sep { width: 1px; height: 12px; background: rgba(15, 23, 42, .15); }
     html:not(.light) #topContactBar .sep { background: rgba(255, 255, 255, .15); }
-    #topContactBar i { font-size: 10px; color: #0e7490; }
-    html:not(.light) #topContactBar i { color: #06b6d4; }
+    #topContactBar i { font-size: 10px; color: #1d4ed8; }
+    html:not(.light) #topContactBar i { color: #60a5fa; }
     @media (max-width: 380px) { #topContactBar { font-size: 10px; gap: .55rem; padding: 0 .5rem; } }
     @media (min-width: 1024px) { #topContactBar { display: none; } }
     /* Keep anchor targets below the taller mobile header */
@@ -1008,6 +1008,71 @@
   </style>
   <style>
     /* ═══════════════════════════════════════════════════════════════
+       BRAND PALETTE — dark blue primary, orange secondary, Poppins.
+       Remaps the hard-coded cyan/violet utilities to the brand hues.
+       Placed before the LIGHT THEME block so html.light rules keep
+       the final say in light mode. Local restyle, 2026-12-23.
+       ═══════════════════════════════════════════════════════════════ */
+    html { font-family: 'Poppins', system-ui, sans-serif; }
+    body.font-sans { font-family: 'Poppins', system-ui, sans-serif; }
+    .font-display { font-family: 'Poppins', system-ui, sans-serif; }
+    /* Arabic keeps Tajawal (Poppins has no Arabic glyphs) */
+    [dir="rtl"] body, [dir="rtl"] .font-sans, [dir="rtl"] .font-display { font-family: 'Tajawal', 'Poppins', sans-serif; }
+
+    /* Cyan utilities -> brand blue (dark theme) */
+    html.light .text-cyan-600 { color: #1d4ed8; }
+    .text-cyan-300 { color: #7dd3fc; }
+    .text-cyan-400 { color: #60a5fa; }
+    .text-sky-400 { color: #60a5fa; }
+    .hover\:text-cyan-300:hover { color: #7dd3fc; }
+    .group:hover .group-hover\:text-cyan-300 { color: #7dd3fc; }
+    .group:hover .group-hover\:text-cyan-400 { color: #60a5fa; }
+    [class*="border-cyan-"] { border-color: rgba(96, 165, 250, .35); }
+    .hover\:border-cyan-400\/40:hover { border-color: rgba(96, 165, 250, .45); }
+    .hover\:border-cyan-400\/50:hover { border-color: rgba(96, 165, 250, .55); }
+
+    /* Primary CTA gradient: deep blue -> deep orange (white text passes AA) */
+    .bg-gradient-to-r.from-accentCyan.to-accentViolet { background-image: linear-gradient(90deg, #2563eb, #c2410c); }
+    [class~="from-cyan-500"] { background-image: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .premium-nav-item:not(.brochure-nav)::after { background: linear-gradient(90deg, #2563eb, #f97316) !important; }
+    .lang-btn.is-active { background: linear-gradient(90deg, #2563eb, #c2410c); }
+
+    /* Orange accent headings (longhand keeps background-clip: text) */
+    .heading-accent {
+      background-image: linear-gradient(135deg, #fdba74 0%, #f97316 45%, #fb923c 100%);
+      filter: drop-shadow(0 2px 10px rgba(249, 115, 22, .35));
+    }
+    .gold-heading {
+      background-image: linear-gradient(135deg, #fdba74 0%, #f97316 40%, #ea580c 100%);
+      filter: drop-shadow(0 2px 6px rgba(249, 115, 22, .35));
+    }
+    @keyframes heroTextGlow { 0% { filter: drop-shadow(0 0 20px rgba(37,99,235,.25)); } 100% { filter: drop-shadow(0 0 50px rgba(249,115,22,.40)); } }
+
+    /* Ambient decoration -> blue / orange */
+    .mesh-glow-1 { background: radial-gradient(circle at 30% 40%, rgba(37, 99, 235, .30) 0%, transparent 60%); }
+    .mesh-glow-2 { background: radial-gradient(circle at 70% 60%, rgba(249, 115, 22, .18) 0%, transparent 60%); }
+    .mesh-glow-3 { background: radial-gradient(circle at 50% 25%, rgba(56, 189, 248, .14) 0%, transparent 60%); }
+    .hero-aura > span { background: radial-gradient(circle, rgba(37, 99, 235, .22) 0%, rgba(249, 115, 22, .10) 40%, rgba(249, 115, 22, 0) 68%); }
+    .brand-logo-card:hover { box-shadow: 0 10px 25px -5px rgba(37, 99, 235, .25), 0 0 15px rgba(249, 115, 22, .18); }
+    .scroll-progress-fill { background: linear-gradient(90deg, #2563eb, #f97316); box-shadow: 0 0 12px rgba(37, 99, 235, .45); }
+    .magnetic-cursor { border-color: rgba(96, 165, 250, .45); box-shadow: 0 0 14px rgba(96, 165, 250, .25); }
+    .magnetic-cursor.m-active { border-color: rgba(249, 115, 22, .65); box-shadow: 0 0 30px rgba(249, 115, 22, .35); }
+    .pl-bar { background: linear-gradient(90deg, #2563eb, #f97316); box-shadow: 0 0 14px rgba(249, 115, 22, .5); }
+    #preloader {
+      background:
+        radial-gradient(60% 50% at 50% 42%, rgba(37, 99, 235, .16) 0%, rgba(8, 22, 43, 0) 70%),
+        radial-gradient(45% 40% at 70% 75%, rgba(249, 115, 22, .12) 0%, rgba(8, 22, 43, 0) 70%),
+        #08162b;
+    }
+
+    /* Small chrome */
+    .skip-link { background: #f97316; color: #08162b; }
+    :focus-visible { outline-color: #60a5fa; }
+    #fabToggle.lottie-active.fab-menu-open::before { background-image: linear-gradient(90deg, #2563eb, #c2410c); box-shadow: 0 0 30px rgba(37, 99, 235, .45); }
+    #scrollTopBtn { border-color: rgba(96, 165, 250, .35); color: #60a5fa; }
+  </style>
+  <style>
+    /* ═══════════════════════════════════════════════════════════════
        LIGHT THEME
        `light` on <html> switches the palette (it is the default).
        Removing the class restores the original dark design.
@@ -1027,26 +1092,26 @@
       --c-glass: 15 23 42;
       /* Accents are deepened so accent text and white-on-accent
          buttons keep their contrast on the light canvas. */
-      --c-cyan: 14 116 144;
-      --c-violet: 109 40 217;
+      --c-cyan: 29 78 216;
+      --c-violet: 194 65 12;
       --c-mint: 4 120 87;
     }
-    html.light ::selection { background: rgba(6, 182, 212, .25); color: #0f172a; }
+    html.light ::selection { background: rgba(37, 99, 235, .22); color: #0f172a; }
 
     /* ---------- Text: literal whites and light accents ---------- */
     html.light .text-white { color: #0f172a; }
     html.light .text-white\/70 { color: #475569; }
     html.light .text-white\/80 { color: #334155; }
     html.light .text-slate-300 { color: #334155; }
-    html.light .text-cyan-300 { color: #155e75; }
-    html.light .text-cyan-400 { color: #0e7490; }
+    html.light .text-cyan-300 { color: #1e40af; }
+    html.light .text-cyan-400 { color: #1d4ed8; }
     html.light .text-emerald-300 { color: #047857; }
     html.light .text-emerald-400 { color: #047857; }
     html.light .text-amber-300 { color: #92400e; }
     html.light .text-amber-400 { color: #b45309; }
     html.light .text-sky-400 { color: #0369a1; }
     html.light .text-red-400 { color: #dc2626; }
-    html.light .text-violet-300 { color: #6d28d9; }
+    html.light .text-violet-300 { color: #c2410c; }
     html.light .text-rose-300 { color: #be123c; }
 
     /* Faint captions and placeholders gain weight on light */
@@ -1055,11 +1120,11 @@
     html.light .text-textSub\/70 { color: #334155; }
 
     html.light .hover\:text-white:hover { color: #0f172a; }
-    html.light .hover\:text-cyan-300:hover { color: #155e75; }
+    html.light .hover\:text-cyan-300:hover { color: #1e40af; }
     html.light .hover\:text-red-400:hover { color: #b91c1c; }
     html.light .group:hover .group-hover\:text-white { color: #0f172a; }
-    html.light .group:hover .group-hover\:text-cyan-300 { color: #0e7490; }
-    html.light .group:hover .group-hover\:text-cyan-400 { color: #0891b2; }
+    html.light .group:hover .group-hover\:text-cyan-300 { color: #1d4ed8; }
+    html.light .group:hover .group-hover\:text-cyan-400 { color: #1d4ed8; }
     html.light .group:hover .group-hover\:text-amber-300 { color: #92400e; }
 
     /* Keep white type on saturated accent fills (gradient buttons,
@@ -1148,8 +1213,8 @@
 
     html.light #preloader {
       background:
-        radial-gradient(60% 50% at 50% 42%, rgba(6, 182, 212, .12) 0%, rgba(247, 249, 252, 0) 70%),
-        radial-gradient(45% 40% at 70% 75%, rgba(139, 92, 246, .10) 0%, rgba(247, 249, 252, 0) 70%),
+        radial-gradient(60% 50% at 50% 42%, rgba(37, 99, 235, .12) 0%, rgba(247, 249, 252, 0) 70%),
+        radial-gradient(45% 40% at 70% 75%, rgba(249, 115, 22, .10) 0%, rgba(247, 249, 252, 0) 70%),
         #f7f9fc;
     }
     html.light .pl-track { background: rgba(15, 23, 42, .10); }
@@ -1159,14 +1224,14 @@
 
     html.light #scrollTopBtn {
       background: rgba(255, 255, 255, .72);
-      color: #0e7490;
+      color: #1d4ed8;
       box-shadow: 0 4px 16px rgba(15, 23, 42, .12);
     }
     html.light #scrollTopBtn:hover {
-      background: rgba(6, 182, 212, .15);
-      color: #164e63;
-      border-color: rgba(6, 182, 212, .8);
-      box-shadow: 0 8px 24px rgba(6, 182, 212, .25);
+      background: rgba(37, 99, 235, .12);
+      color: #1e3a8a;
+      border-color: rgba(37, 99, 235, .8);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, .25);
     }
 
     html.light #mobileCtaBar {
@@ -1175,30 +1240,30 @@
       box-shadow: 0 -4px 20px rgba(15, 23, 42, .12);
     }
     html.light #mobileCtaBar .cta-icon-btn { border-color: rgba(15, 23, 42, .12); background: rgba(15, 23, 42, .05); color: #475569; }
-    html.light #mobileCtaBar .cta-msg { border-color: rgba(139, 92, 246, .3); color: #6d28d9; background: rgba(139, 92, 246, .08); }
-    html.light #mobileCtaBar .cta-top:active { color: #164e63; }
+    html.light #mobileCtaBar .cta-msg { border-color: rgba(194, 65, 12, .3); color: #c2410c; background: rgba(249, 115, 22, .08); }
+    html.light #mobileCtaBar .cta-top:active { color: #1e40af; }
 
     html.light #fabToggle.lottie-active.fab-menu-open::before {
-      background: linear-gradient(90deg, #0e7490, #6d28d9);
-      box-shadow: 0 0 26px rgba(14, 116, 144, .35);
+      background: linear-gradient(90deg, #2563eb, #c2410c);
+      box-shadow: 0 0 26px rgba(37, 99, 235, .35);
     }
 
     html.light .lang-btn { color: #475569; }
-    html.light .text-accentCyan { color: #155e75; }
-    html.light .text-accentCyan\/80 { color: rgba(21, 94, 117, .95); }
-    html.light .lang-btn.is-active { background: linear-gradient(90deg, #0e7490, #6d28d9); color: #fff; }
+    html.light .text-accentCyan { color: #1d4ed8; }
+    html.light .text-accentCyan\/80 { color: rgba(29, 78, 216, .95); }
+    html.light .lang-btn.is-active { background: linear-gradient(90deg, #2563eb, #c2410c); color: #fff; }
     html.light #mobileCtaBar .cta-wa { background: #047857; }
-    html.light #mobileCtaBar .cta-quote { background: linear-gradient(90deg, #0e7490, #6d28d9); }
+    html.light #mobileCtaBar .cta-quote { background: linear-gradient(90deg, #2563eb, #c2410c); }
 
     /* Gold accent headings: deeper gold for contrast on light.
        Use background-image (longhand) so background-clip: text survives. */
     html.light .heading-accent {
-      background-image: linear-gradient(135deg, #b45309 0%, #d97706 45%, #92400e 100%);
-      filter: drop-shadow(0 2px 10px rgba(217, 119, 6, .18));
+      background-image: linear-gradient(135deg, #c2410c 0%, #ea580c 45%, #9a3412 100%);
+      filter: drop-shadow(0 2px 10px rgba(234, 88, 12, .20));
     }
     html.light .gold-heading {
-      background-image: linear-gradient(135deg, #b45309 0%, #d97706 40%, #78350f 100%);
-      filter: drop-shadow(0 2px 6px rgba(180, 83, 9, .25));
+      background-image: linear-gradient(135deg, #c2410c 0%, #ea580c 40%, #7c2d12 100%);
+      filter: drop-shadow(0 2px 6px rgba(194, 65, 12, .25));
     }
 
     /* Ambient glows read as haze on a light canvas: tone them down */
@@ -4016,7 +4081,7 @@
 
           ctx.beginPath();
           ctx.arc(d.x + d.ox + offsetX, d.y + d.oy + offsetY, d.r, 0, 6.2832);
-          ctx.fillStyle = 'rgba(6, 182, 212, ' + d.a.toFixed(2) + ')';
+          ctx.fillStyle = 'rgba(96, 165, 250, ' + d.a.toFixed(2) + ')';
           ctx.fill();
         }
       }
@@ -5382,7 +5447,7 @@
           el.setAttribute('aria-pressed', light ? 'true' : 'false');
           el.setAttribute('title', light ? 'Switch to dark theme' : 'Switch to light theme');
         });
-        if (media) media.setAttribute('content', light ? '#f7f9fc' : '#0b1120');
+        if (media) media.setAttribute('content', light ? '#f7f9fc' : '#08162b');
       }
 
       window.toggleTheme = function () {
