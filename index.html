@@ -3302,6 +3302,17 @@
       }
     }
 
+    // On mobile the chat is full screen, so opening it pushes a history
+    // entry: pressing Back closes the chat and returns to the page
+    // instead of navigating away from the site.
+    let chatHistoryPushed = false;
+    window.addEventListener('popstate', () => {
+      if (!chatHistoryPushed) return;
+      chatHistoryPushed = false;
+      const w = document.getElementById('chatWindow');
+      if (w && !w.classList.contains('hidden')) toggleChat();
+    });
+
     function toggleChat(event) {
       if (event) {
         event.stopPropagation();
@@ -3309,6 +3320,7 @@
       const chatWindow = document.getElementById('chatWindow');
       if (!chatWindow) return;
 
+      const isMobile = window.matchMedia('(max-width: 639px)').matches;
       const isHidden = chatWindow.classList.contains('hidden');
       if (isHidden) {
         chatWindow.classList.remove('hidden');
@@ -3320,8 +3332,17 @@
         const input = document.getElementById('chatInput');
         // On mobile the chat opens full screen — don't auto-focus, or the
         // keyboard pops up and shrinks the layout before the user taps.
-        if (input && !window.matchMedia('(max-width: 639px)').matches) { input.focus({ preventScroll: true }); }
+        if (input && !isMobile) { input.focus({ preventScroll: true }); }
+        if (isMobile && !chatHistoryPushed) {
+          try { history.pushState({ pnsChat: true }, '', location.href); chatHistoryPushed = true; } catch (e) {}
+        }
       } else {
+        // Closed via the X/Escape/outside click: consume the entry pushed
+        // on open so Back doesn't later reopen or skip a page.
+        if (chatHistoryPushed) {
+          chatHistoryPushed = false;
+          try { history.back(); } catch (e) {}
+        }
         chatWindow.classList.remove('scale-100', 'opacity-100');
         chatWindow.classList.add('scale-95', 'opacity-0');
         setChatLauncherVisible(true);
