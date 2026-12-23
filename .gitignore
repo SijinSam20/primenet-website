@@ -3,9 +3,11 @@ Backup/
 twbuild/
 *.zip
 
-# Leftover standalone assets (site is a single inline index.html)
-css/
-js/
+# Multi-page site: shared CSS/JS are deployed, legacy files are not
+css/*
+!css/main.css
+js/*
+!js/site-*.js
 
 # Downloaded reference templates
 Template/
