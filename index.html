@@ -1088,6 +1088,11 @@
     /* xl:block isn't in the compiled utilities (it was unused at build
        time) — define it for the header Brochure link */
     @media (min-width: 1280px) { .xl\:block { display: block; } }
+    /* Chat launcher: shift the Lottie's bright cyan disc toward brand blue */
+    #fabLottie svg { filter: hue-rotate(28deg) saturate(1.15); }
+    /* Product-card WhatsApp icon buttons (w-[52px] is not in the compiled
+       utilities, so set the width explicitly) */
+    #product-categories a[aria-label="Chat on WhatsApp"] { width: 52px; flex: 0 0 52px; }
   </style>
   <style>
     /* ═══════════════════════════════════════════════════════════════
@@ -1482,7 +1487,7 @@
                 </h1>
                 <p class="text-base sm:text-lg md:text-xl text-textMain leading-relaxed mb-6 sm:mb-8 max-w-lg mx-auto lg:mx-0">From network architecture and server integration to commercial hardware supply, PrimeNet Solutions delivers the technology backbone your business needs to operate with total confidence.</p>
                 <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
-                  <a href="#showcase" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accentCyan to-accentViolet px-6 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base font-bold text-white shadow-xl shadow-accentCyan/20 hover:shadow-accentCyan/40 hover:-translate-y-1 transition-all">View Catalog</a>
+                  <a href="#showcase" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accentCyan to-accentViolet px-6 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base font-bold text-white shadow-xl shadow-accentCyan/20 hover:shadow-accentCyan/40 hover:-translate-y-1 transition-all">Explore Showcase</a>
                 </div>
               </div>
 
@@ -1563,7 +1568,7 @@
                 </h2>
                 <p class="text-base sm:text-lg md:text-xl text-textMain leading-relaxed mb-6 sm:mb-8 max-w-lg mx-auto lg:mx-0">Industrial-Grade Precision & Heavy-Duty Production Technology. We supply high-performance, specialized hardware built to handle demanding technical workflows and commercial production environments.</p>
                 <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
-                  <a href="#showcase" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accentCyan to-accentViolet px-6 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base font-bold text-white shadow-xl shadow-accentCyan/20 hover:shadow-accentCyan/40 hover:-translate-y-1 transition-all">Browse Products</a>
+                  <a href="#showcase" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accentCyan to-accentViolet px-6 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base font-bold text-white shadow-xl shadow-accentCyan/20 hover:shadow-accentCyan/40 hover:-translate-y-1 transition-all">Explore Products</a>
                 </div>
               </div>
 
@@ -1580,7 +1585,7 @@
                     
                     <div class="relative z-10 w-28 h-28 sm:w-36 sm:h-36 rounded-3xl bg-gradient-to-br from-emerald-500 via-teal-600 to-emerald-700 flex items-center justify-center shadow-[0_0_60px_rgba(52,211,153,0.55)] border-2 border-emerald-300/60 preserve-3d group cursor-pointer hover:scale-110 transition-transform">
                       <div class="w-14 h-14 sm:w-18 sm:h-18 rounded-2xl bg-slate-950/90 border border-emerald-400/80 flex items-center justify-center text-accentMint text-2xl sm:text-4xl shadow-inner">
-                        <i class="fa-solid fa-microchip animate-pulse"></i>
+                        <i class="fa-solid fa-industry animate-pulse"></i>
                       </div>
                     </div>
 
@@ -1611,7 +1616,7 @@
                 </h2>
                 <p class="text-base sm:text-lg md:text-xl text-textMain leading-relaxed mb-6 sm:mb-8 max-w-lg mx-auto lg:mx-0">PrimeNet Solutions provides end-to-end commercial security deployments designed for reliability and round-the-clock protection. We integrate enterprise-grade IP video surveillance, biometric entry barriers, and smart monitoring systems.</p>
                 <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
-                  <a href="#services" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accentCyan to-accentViolet px-6 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base font-bold text-white shadow-xl shadow-accentCyan/20 hover:shadow-accentCyan/40 hover:-translate-y-1 transition-all">Explore Solutions</a>
+                  <a href="#services" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accentCyan to-accentViolet px-6 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base font-bold text-white shadow-xl shadow-accentCyan/20 hover:shadow-accentCyan/40 hover:-translate-y-1 transition-all">Explore Services</a>
                 </div>
               </div>
 
@@ -1770,11 +1775,11 @@
 
           <!-- UAE Trust & Compliance Micro Badges -->
           <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mt-6 pt-2 text-[11px] sm:text-xs font-mono text-textMain text-xs sm:text-xs font-mono text-textMain/90">
-            <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-shield text-cyan-400 text-[10px]"></i> SIRA Certified</span>
+            <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-shield text-cyan-400 text-[10px]"></i> SIRA-Compliant</span>
             <span class="hidden sm:inline-block w-1 h-1 rounded-full bg-white/20"></span>
             <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-bolt text-accentCyan text-[10px]"></i> 24/7 SLA Backing</span>
             <span class="hidden sm:inline-block w-1 h-1 rounded-full bg-white/20"></span>
-            <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-location-dot text-cyan-400 text-[10px]"></i> UAE On-Soil Data</span>
+            <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-location-dot text-cyan-400 text-[10px]"></i> UAE Data Residency</span>
           </div>
         </div>
 
@@ -1787,7 +1792,7 @@
                   <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-accentCyan/10 border border-accentCyan/30 flex items-center justify-center text-accentCyan text-xl sm:text-2xl group-hover:scale-110 transition-transform shadow-[0_0_20px_rgba(6,182,212,0.3)]">
                     <i class="fa-solid fa-network-wired"></i>
                   </div>
-                  <span class="text-xs font-mono text-textSub/60 uppercase">01 // NET</span>
+                  <span class="text-sm font-mono text-textSub/60 uppercase">01 // NET</span>
                 </div>
                 <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6 group-hover:text-accentCyan transition-colors">Networking & IT Infrastructure</h3>
                 <div class="space-y-3 sm:space-y-4">
@@ -1831,7 +1836,7 @@
                   <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-accentCyan/10 border border-accentCyan/30 flex items-center justify-center text-accentCyan text-xl sm:text-2xl group-hover:scale-110 transition-transform shadow-[0_0_20px_rgba(6,182,212,0.3)]">
                     <i class="fa-solid fa-shield-halved"></i>
                   </div>
-                  <span class="text-xs font-mono text-textSub/60 uppercase">02 // SEC</span>
+                  <span class="text-sm font-mono text-textSub/60 uppercase">02 // SEC</span>
                 </div>
                 <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6 group-hover:text-accentCyan transition-colors">Advanced Security & Biometrics</h3>
                 <div class="space-y-3 sm:space-y-4">
@@ -1839,7 +1844,7 @@
                     <div class="text-xs sm:text-sm font-bold text-white flex items-center gap-2 mb-1">
                       <span class="w-2 h-2 rounded-full bg-accentCyan"></span> Physical & Digital Protection
                     </div>
-                    <p class="text-sm sm:text-base text-textMain leading-relaxed pl-3.5 sm:pl-4">SIRA-ready IP CCTV, perimeter intrusion deterrence, and enterprise firewalling.</p>
+                    <p class="text-sm sm:text-base text-textMain leading-relaxed pl-3.5 sm:pl-4">SIRA-compliant IP CCTV, perimeter intrusion deterrence, and enterprise firewalling.</p>
                   </div>
                   <div class="p-3 sm:p-3.5 rounded-xl bg-white/[0.03] border border-white/5">
                     <div class="text-xs sm:text-sm font-bold text-white flex items-center gap-2 mb-1">
@@ -1875,7 +1880,7 @@
                   <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-accentCyan/10 border border-accentCyan/30 flex items-center justify-center text-accentCyan text-xl sm:text-2xl group-hover:scale-110 transition-transform shadow-[0_0_20px_rgba(6,182,212,0.3)]">
                     <i class="fa-solid fa-server"></i>
                   </div>
-                  <span class="text-xs font-mono text-textSub/60 uppercase">03 // STR</span>
+                  <span class="text-sm font-mono text-textSub/60 uppercase">03 // STR</span>
                 </div>
                 <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6 group-hover:text-accentCyan transition-colors">Server & Data Storage</h3>
                 <div class="space-y-3 sm:space-y-4">
@@ -1919,7 +1924,7 @@
                   <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl sm:text-2xl group-hover:scale-110 transition-transform shadow-[0_0_20px_rgba(6,182,212,0.3)]">
                     <i class="fa-solid fa-laptop-code"></i>
                   </div>
-                  <span class="text-xs font-mono text-textSub/60 uppercase">04 // WEB</span>
+                  <span class="text-sm font-mono text-textSub/60 uppercase">04 // WEB</span>
                 </div>
                 <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6 group-hover:text-cyan-400 transition-colors">Website Creation &amp; E-Commerce</h3>
                 <div class="space-y-3 sm:space-y-4">
@@ -1963,7 +1968,7 @@
                   <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl sm:text-2xl group-hover:scale-110 transition-transform shadow-[0_0_20px_rgba(6,182,212,0.3)]">
                     <i class="fa-solid fa-file-invoice-dollar"></i>
                   </div>
-                  <span class="text-xs font-mono text-textSub/60 uppercase">05 // BIZ</span>
+                  <span class="text-sm font-mono text-textSub/60 uppercase">05 // BIZ</span>
                 </div>
                 <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6 group-hover:text-cyan-400 transition-colors">Invoicing &amp; Accounting Software</h3>
                 <div class="space-y-3 sm:space-y-4">
@@ -2050,8 +2055,8 @@
                   <div class="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 text-[9px] sm:text-[10px] font-mono text-white/70 bg-black/50 backdrop-blur-sm px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md border border-white/10">01 // INFRA</div>
                 </div>
                 <div class="flex flex-wrap gap-1.5 sm:gap-2 mb-3">
-                  <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-accentCyan bg-accentCyan/10 border border-accentCyan/20 px-2.5 sm:px-3 py-0.5 rounded-full">Cat6A / SFP+</span>
-                  <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-300 bg-white/5 border border-white/10 px-2.5 sm:px-3 py-0.5 rounded-full">Data Center</span>
+                  <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-accentCyan bg-accentCyan/10 border border-accentCyan/20 px-2.5 sm:px-3 py-0.5 rounded-full">Cat6A / SFP+</span>
+                  <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-300 bg-white/5 border border-white/10 px-2.5 sm:px-3 py-0.5 rounded-full">Data Center</span>
                 </div>
                 <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2 sm:mb-3 group-hover:text-accentCyan transition-colors">Enterprise Network Architecture</h3>
                 <p class="text-textMain text-sm sm:text-base leading-relaxed mb-5 sm:mb-6">High-throughput campus backbones, redundant switching fabrics, and structured cabling engineered for zero downtime and UAE regulatory compliance.</p>
@@ -2077,13 +2082,13 @@
                   <div class="absolute inset-0 bg-gradient-to-t from-slateDeep via-transparent to-black/30"></div>
                   <div class="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 inline-flex items-center gap-1.5 rounded-full bg-slateDeep/85 backdrop-blur-md border border-accentCyan/40 px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-semibold text-cyan-300 shadow-lg">
                     <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-accentCyan animate-ping"></span>
-                    <span>SIRA & Audit Ready</span>
+                    <span>SIRA-Compliant</span>
                   </div>
                   <div class="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 text-[9px] sm:text-[10px] font-mono text-white/70 bg-black/50 backdrop-blur-sm px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md border border-white/10">02 // ACCESS</div>
                 </div>
                 <div class="flex flex-wrap gap-1.5 sm:gap-2 mb-3">
-                  <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-accentCyan bg-accentCyan/10 border border-accentCyan/20 px-2.5 sm:px-3 py-0.5 rounded-full">Facial AI</span>
-                  <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-300 bg-white/5 border border-white/10 px-2.5 sm:px-3 py-0.5 rounded-full">Speed Gates</span>
+                  <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-accentCyan bg-accentCyan/10 border border-accentCyan/20 px-2.5 sm:px-3 py-0.5 rounded-full">Facial AI</span>
+                  <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-300 bg-white/5 border border-white/10 px-2.5 sm:px-3 py-0.5 rounded-full">Speed Gates</span>
                 </div>
                 <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2 sm:mb-3 group-hover:text-cyan-300 transition-colors">Biometric Access Intelligence</h3>
                 <p class="text-textMain text-sm sm:text-base leading-relaxed mb-5 sm:mb-6">Multi-factor biometric validation, speed gate turnstiles, and tamper-proof encrypted audit logging compliant with strict UAE security mandates.</p>
@@ -2114,8 +2119,8 @@
                   <div class="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 text-[9px] sm:text-[10px] font-mono text-white/70 bg-black/50 backdrop-blur-sm px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md border border-white/10">03 // STORAGE</div>
                 </div>
                 <div class="flex flex-wrap gap-1.5 sm:gap-2 mb-3">
-                  <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-accentCyan bg-accentCyan/10 border border-accentCyan/20 px-2.5 sm:px-3 py-0.5 rounded-full">All-Flash NVMe</span>
-                  <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-300 bg-white/5 border border-white/10 px-2.5 sm:px-3 py-0.5 rounded-full">Tier-3 SAN</span>
+                  <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-accentCyan bg-accentCyan/10 border border-accentCyan/20 px-2.5 sm:px-3 py-0.5 rounded-full">All-Flash NVMe</span>
+                  <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-300 bg-white/5 border border-white/10 px-2.5 sm:px-3 py-0.5 rounded-full">Tier-3 SAN</span>
                 </div>
                 <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2 sm:mb-3 group-hover:text-accentCyan transition-colors">Enterprise Compute & Storage Arrays</h3>
                 <p class="text-textMain text-sm sm:text-base leading-relaxed mb-5 sm:mb-6">Resilient SAN/NAS architectures, automated failover clustering, and local storage arrays built to satisfy strict on-soil data residency regulations.</p>
@@ -2155,17 +2160,17 @@
             <div>
               <div class="flex items-center justify-between mb-5 sm:mb-6">
                 <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-accentCyan to-cyan-600 flex items-center justify-center text-white text-xl shadow-lg"><i class="fa-solid fa-computer"></i></div>
-                <span class="text-[11px] font-bold uppercase tracking-widest text-accentCyan bg-accentCyan/10 px-3 py-1 rounded-full border border-accentCyan/20">HARDWARE</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-accentCyan bg-accentCyan/10 px-3 py-1 rounded-full border border-accentCyan/20">HARDWARE</span>
               </div>
               <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2 sm:mb-3 group-hover:text-accentCyan transition-colors">Computers & Servers</h3>
               <p class="text-textMain text-sm sm:text-base leading-relaxed mb-6">Workstations &bull; Enterprise Rack Servers &bull; Laptops &bull; Peripherals</p>
             </div>
-            <div class="grid grid-cols-2 gap-2.5 sm:gap-3 pt-2">
-              <button type="button" onclick="handleCategoryInquire('Computers & Servers')" class="rounded-xl bg-white/5 border border-white/10 hover:bg-accentCyan hover:text-slateDeep font-semibold text-white py-3 text-xs sm:text-sm transition flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer active:scale-95">
+            <div class="flex gap-2.5 sm:gap-3 pt-2">
+              <button type="button" onclick="handleCategoryInquire('Computers & Servers')" class="flex-1 rounded-xl bg-white/5 border border-white/10 hover:bg-accentCyan hover:text-slateDeep font-semibold text-white py-3 text-xs sm:text-sm transition flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer active:scale-95">
                 <span>Inquire</span> <i class="fa-solid fa-arrow-right text-[11px]"></i>
               </button>
-              <a href="https://wa.me/971526081576?text=Hello%20PrimeNet,%20I'd%20like%20to%20inquire%20about%20Computers%20%26%20Servers." target="_blank" rel="noopener noreferrer" class="rounded-xl bg-emerald-500/15 border border-emerald-500/30 hover:bg-emerald-500 text-emerald-300 hover:text-white font-semibold py-3 text-xs sm:text-sm transition flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm active:scale-95">
-                <i class="fa-brands fa-whatsapp text-sm sm:text-base"></i> <span>WhatsApp</span>
+              <a href="https://wa.me/971526081576?text=Hello%20PrimeNet,%20I'd%20like%20to%20inquire%20about%20Computers%20%26%20Servers." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" class="w-[52px] shrink-0 rounded-xl border border-emerald-500/35 text-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 transition flex items-center justify-center shadow-sm active:scale-95">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
               </a>
             </div>
           </div>
@@ -2175,17 +2180,17 @@
             <div>
               <div class="flex items-center justify-between mb-5 sm:mb-6">
                 <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-accentCyan to-cyan-600 flex items-center justify-center text-white text-xl shadow-lg"><i class="fa-solid fa-network-wired"></i></div>
-                <span class="text-[11px] font-bold uppercase tracking-widest text-accentCyan bg-accentCyan/10 px-3 py-1 rounded-full border border-accentCyan/20">Infrastructure</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-accentCyan bg-accentCyan/10 px-3 py-1 rounded-full border border-accentCyan/20">Infrastructure</span>
               </div>
               <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2 sm:mb-3 group-hover:text-accentCyan transition-colors">Networking Gear</h3>
               <p class="text-textMain text-sm sm:text-base leading-relaxed mb-6">Fibre-Optics &bull; Managed Switches &bull; Routers &bull; Patch Cords</p>
             </div>
-            <div class="grid grid-cols-2 gap-2.5 sm:gap-3 pt-2">
-              <button type="button" onclick="handleCategoryInquire('Networking Gear')" class="rounded-xl bg-white/5 border border-white/10 hover:bg-accentCyan hover:text-white font-semibold text-white py-3 text-xs sm:text-sm transition flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer active:scale-95">
+            <div class="flex gap-2.5 sm:gap-3 pt-2">
+              <button type="button" onclick="handleCategoryInquire('Networking Gear')" class="flex-1 rounded-xl bg-white/5 border border-white/10 hover:bg-accentCyan hover:text-white font-semibold text-white py-3 text-xs sm:text-sm transition flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer active:scale-95">
                 <span>Inquire</span> <i class="fa-solid fa-arrow-right text-[11px]"></i>
               </button>
-              <a href="https://wa.me/971526081576?text=Hello%20PrimeNet,%20I'd%20like%20to%20inquire%20about%20Networking%20Gear." target="_blank" rel="noopener noreferrer" class="rounded-xl bg-emerald-500/15 border border-emerald-500/30 hover:bg-emerald-500 text-emerald-300 hover:text-white font-semibold py-3 text-xs sm:text-sm transition flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm active:scale-95">
-                <i class="fa-brands fa-whatsapp text-sm sm:text-base"></i> <span>WhatsApp</span>
+              <a href="https://wa.me/971526081576?text=Hello%20PrimeNet,%20I'd%20like%20to%20inquire%20about%20Networking%20Gear." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" class="w-[52px] shrink-0 rounded-xl border border-emerald-500/35 text-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 transition flex items-center justify-center shadow-sm active:scale-95">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
               </a>
             </div>
           </div>
@@ -2195,17 +2200,17 @@
             <div>
               <div class="flex items-center justify-between mb-5 sm:mb-6">
                 <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-accentCyan to-cyan-700 flex items-center justify-center text-white text-xl shadow-lg"><i class="fa-solid fa-print"></i></div>
-                <span class="text-[11px] font-bold uppercase tracking-widest text-accentCyan bg-accentCyan/10 px-3 py-1 rounded-full border border-accentCyan/20">Industrial</span>
+                <span class="text-xs font-bold uppercase tracking-widest text-accentCyan bg-accentCyan/10 px-3 py-1 rounded-full border border-accentCyan/20">Industrial</span>
               </div>
               <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2 sm:mb-3 group-hover:text-accentCyan transition-colors">Specialized Equipment</h3>
               <p class="text-textMain text-sm sm:text-base leading-relaxed mb-6">Engineering Drawing &bull; Industrial Plotters &bull; Printing Press Machinery</p>
             </div>
-            <div class="grid grid-cols-2 gap-2.5 sm:gap-3 pt-2">
-              <button type="button" onclick="handleCategoryInquire('Specialized Equipment')" class="rounded-xl bg-white/5 border border-white/10 hover:bg-accentCyan hover:text-slateDeep font-semibold text-white py-3 text-xs sm:text-sm transition flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer active:scale-95">
+            <div class="flex gap-2.5 sm:gap-3 pt-2">
+              <button type="button" onclick="handleCategoryInquire('Specialized Equipment')" class="flex-1 rounded-xl bg-white/5 border border-white/10 hover:bg-accentCyan hover:text-slateDeep font-semibold text-white py-3 text-xs sm:text-sm transition flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer active:scale-95">
                 <span>Inquire</span> <i class="fa-solid fa-arrow-right text-[11px]"></i>
               </button>
-              <a href="https://wa.me/971526081576?text=Hello%20PrimeNet,%20I'd%20like%20to%20inquire%20about%20Specialized%20Equipment." target="_blank" rel="noopener noreferrer" class="rounded-xl bg-emerald-500/15 border border-emerald-500/30 hover:bg-emerald-500 text-emerald-300 hover:text-white font-semibold py-3 text-xs sm:text-sm transition flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm active:scale-95">
-                <i class="fa-brands fa-whatsapp text-sm sm:text-base"></i> <span>WhatsApp</span>
+              <a href="https://wa.me/971526081576?text=Hello%20PrimeNet,%20I'd%20like%20to%20inquire%20about%20Specialized%20Equipment." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" class="w-[52px] shrink-0 rounded-xl border border-emerald-500/35 text-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 transition flex items-center justify-center shadow-sm active:scale-95">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
               </a>
             </div>
           </div>
@@ -2220,12 +2225,12 @@
               <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2 sm:mb-3 group-hover:text-cyan-300 transition-colors">Security Systems</h3>
               <p class="text-textMain text-sm sm:text-base leading-relaxed mb-6">Encryption Hardware &bull; IP CCTV Surveillance &bull; Biometric Access Controls</p>
             </div>
-            <div class="grid grid-cols-2 gap-2.5 sm:gap-3 pt-2">
-              <button type="button" onclick="handleCategoryInquire('Security Systems')" class="rounded-xl bg-white/5 border border-white/10 hover:bg-cyan-500 hover:text-white font-semibold text-white py-3 text-xs sm:text-sm transition flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer active:scale-95">
+            <div class="flex gap-2.5 sm:gap-3 pt-2">
+              <button type="button" onclick="handleCategoryInquire('Security Systems')" class="flex-1 rounded-xl bg-white/5 border border-white/10 hover:bg-cyan-500 hover:text-white font-semibold text-white py-3 text-xs sm:text-sm transition flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer active:scale-95">
                 <span>Inquire</span> <i class="fa-solid fa-arrow-right text-[11px]"></i>
               </button>
-              <a href="https://wa.me/971526081576?text=Hello%20PrimeNet,%20I'd%20like%20to%20inquire%20about%20Security%20Systems." target="_blank" rel="noopener noreferrer" class="rounded-xl bg-emerald-500/15 border border-emerald-500/30 hover:bg-emerald-500 text-emerald-300 hover:text-white font-semibold py-3 text-xs sm:text-sm transition flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm active:scale-95">
-                <i class="fa-brands fa-whatsapp text-sm sm:text-base"></i> <span>WhatsApp</span>
+              <a href="https://wa.me/971526081576?text=Hello%20PrimeNet,%20I'd%20like%20to%20inquire%20about%20Security%20Systems." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" class="w-[52px] shrink-0 rounded-xl border border-emerald-500/35 text-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 transition flex items-center justify-center shadow-sm active:scale-95">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
               </a>
             </div>
           </div>
@@ -2240,12 +2245,12 @@
               <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2 sm:mb-3 group-hover:text-cyan-300 transition-colors">Software & Licenses</h3>
               <p class="text-textMain text-sm sm:text-base leading-relaxed mb-6">O.S & Server Licenses &bull; Microsoft 365 &bull; Enterprise Antivirus & Firewall</p>
             </div>
-            <div class="grid grid-cols-2 gap-2.5 sm:gap-3 pt-2">
-              <button type="button" onclick="handleCategoryInquire('Software & Licenses')" class="rounded-xl bg-white/5 border border-white/10 hover:bg-cyan-500 hover:text-white font-semibold text-white py-3 text-xs sm:text-sm transition flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer active:scale-95">
+            <div class="flex gap-2.5 sm:gap-3 pt-2">
+              <button type="button" onclick="handleCategoryInquire('Software & Licenses')" class="flex-1 rounded-xl bg-white/5 border border-white/10 hover:bg-cyan-500 hover:text-white font-semibold text-white py-3 text-xs sm:text-sm transition flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer active:scale-95">
                 <span>Inquire</span> <i class="fa-solid fa-arrow-right text-[11px]"></i>
               </button>
-              <a href="https://wa.me/971526081576?text=Hello%20PrimeNet,%20I'd%20like%20to%20inquire%20about%20Software%20%26%20Licenses." target="_blank" rel="noopener noreferrer" class="rounded-xl bg-emerald-500/15 border border-emerald-500/30 hover:bg-emerald-500 text-emerald-300 hover:text-white font-semibold py-3 text-xs sm:text-sm transition flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm active:scale-95">
-                <i class="fa-brands fa-whatsapp text-sm sm:text-base"></i> <span>WhatsApp</span>
+              <a href="https://wa.me/971526081576?text=Hello%20PrimeNet,%20I'd%20like%20to%20inquire%20about%20Software%20%26%20Licenses." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" class="w-[52px] shrink-0 rounded-xl border border-emerald-500/35 text-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 transition flex items-center justify-center shadow-sm active:scale-95">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
               </a>
             </div>
           </div>
@@ -2260,12 +2265,12 @@
               <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2 sm:mb-3 group-hover:text-cyan-300 transition-colors">Office Automation</h3>
               <p class="text-textMain text-sm sm:text-base leading-relaxed mb-6">Commercial Photocopiers &bull; Heavy-Duty MFP Printers &bull; High-Speed Document Scanners</p>
             </div>
-            <div class="grid grid-cols-2 gap-2.5 sm:gap-3 pt-2">
-              <button type="button" onclick="handleCategoryInquire('Office Automation')" class="rounded-xl bg-white/5 border border-white/10 hover:bg-cyan-500 hover:text-white font-semibold text-white py-3 text-xs sm:text-sm transition flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer active:scale-95">
+            <div class="flex gap-2.5 sm:gap-3 pt-2">
+              <button type="button" onclick="handleCategoryInquire('Office Automation')" class="flex-1 rounded-xl bg-white/5 border border-white/10 hover:bg-cyan-500 hover:text-white font-semibold text-white py-3 text-xs sm:text-sm transition flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer active:scale-95">
                 <span>Inquire</span> <i class="fa-solid fa-arrow-right text-[11px]"></i>
               </button>
-              <a href="https://wa.me/971526081576?text=Hello%20PrimeNet,%20I'd%20like%20to%20inquire%20about%20Office%20Automation." target="_blank" rel="noopener noreferrer" class="rounded-xl bg-emerald-500/15 border border-emerald-500/30 hover:bg-emerald-500 text-emerald-300 hover:text-white font-semibold py-3 text-xs sm:text-sm transition flex items-center justify-center gap-1.5 sm:gap-2 shadow-sm active:scale-95">
-                <i class="fa-brands fa-whatsapp text-sm sm:text-base"></i> <span>WhatsApp</span>
+              <a href="https://wa.me/971526081576?text=Hello%20PrimeNet,%20I'd%20like%20to%20inquire%20about%20Office%20Automation." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" class="w-[52px] shrink-0 rounded-xl border border-emerald-500/35 text-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 transition flex items-center justify-center shadow-sm active:scale-95">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
               </a>
             </div>
           </div>
@@ -2295,21 +2300,19 @@
             </p>
           </div>
 
-          <!-- When careers are available, re-enable this button:
-          <div class="flex items-center">
+          <div class="flex items-center shrink-0">
             <button onclick="handleCareerApply('General Application')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-white/5 border border-white/10 hover:border-cyan-400/50 hover:bg-white/10 px-6 py-3.5 text-sm font-semibold text-white transition-all cursor-pointer shadow-lg active:scale-95">
               <i class="fa-solid fa-paper-plane text-cyan-400"></i>
-              <span>Drop General CV</span>
+              <span>Send Us Your CV</span>
             </button>
           </div>
-          -->
         </div>
 
-        <div class="mb-12 sm:mb-14">
+        <div class="mb-12 sm:mb-14 max-w-3xl mx-auto">
           <div class="rounded-3xl p-[1px] bg-gradient-to-b from-cyan-400/25 via-white/5 to-transparent">
-            <div class="rounded-[23px] bg-slateCard/90 backdrop-blur-2xl border border-white/5 px-6 py-10 sm:px-10 sm:py-14 text-center">
-              <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.15)]">
-                <i class="fa-solid fa-briefcase text-xl"></i>
+            <div class="rounded-[23px] bg-slateCard/90 backdrop-blur-2xl border border-white/5 px-6 py-8 sm:px-10 sm:py-10 text-center">
+              <div class="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.15)]">
+                <i class="fa-solid fa-briefcase text-lg"></i>
               </div>
               <p class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-textSub mb-4">
                 <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
@@ -2317,8 +2320,16 @@
               </p>
               <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">Currently No Openings</h3>
               <p class="text-textMain text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-                We don't have any open positions at the moment. Please check back soon for future opportunities.
+                We don't have any open positions right now — but we're always keen to meet talented engineers and IT professionals. Send us your CV to join our talent pool, and we'll reach out when a matching role opens.
               </p>
+              <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button onclick="handleCareerApply('General Application')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accentCyan to-accentViolet px-6 py-3 text-sm font-bold text-white shadow-lg shadow-accentCyan/20 hover:shadow-accentCyan/40 hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer border-0">
+                  <i class="fa-solid fa-paper-plane text-xs"></i> Send Us Your CV
+                </button>
+                <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 hover:-translate-y-0.5 transition-all">
+                  Get in touch
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -2354,7 +2365,7 @@
         <p class="text-textMain text-base sm:text-lg mb-8 sm:mb-10 max-w-xl mx-auto">Reach out for a project estimate, collaboration, or just to say hello.</p>
         <button onclick="openModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-full bg-gradient-to-r from-accentCyan to-accentViolet px-8 sm:px-10 py-4 sm:py-5 text-lg sm:text-xl font-bold text-white shadow-2xl shadow-accentCyan/20 hover:shadow-accentCyan/40 active:scale-95 transition-all border-0 cursor-pointer">
           <i class="fa-solid fa-paper-plane text-base sm:text-lg"></i>
-          <span>Start a Conversation</span>
+          <span>Get in touch</span>
         </button>
 
         <div class="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs sm:text-sm text-textSub">
@@ -2385,114 +2396,114 @@
       <div class="brand-marquee-track gap-4 sm:gap-6 md:gap-8 items-center px-4">
         <!-- Set 1 -->
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">CISCO</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Cisco.png" alt="Cisco" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">HIKVISION</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/HikVision.png" alt="Hikvision" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">EPSON</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Epson.png" alt="Epson" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">D-LINK</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Dlink.png" alt="D-Link" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">CANON</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Canon.png" alt="Canon" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">MICROSOFT</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Microsoft.png" alt="Microsoft" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">LENOVO</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Lenovo.png" alt="Lenovo" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">DELL</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Dell.png" alt="Dell" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">HP</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Hp.png" alt="HP" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">FORTINET</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Fortinet.png" alt="Fortinet" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">LOGITECH</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Logitech.png" alt="Logitech" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">ZEBRA</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Zebra.png" alt="Zebra" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">ZKTECO</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/ZKTeco.png" alt="ZKTeco" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">CP PLUS</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><span class="text-base sm:text-lg font-extrabold tracking-wider text-slate-800">CP PLUS</span></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">DAHUA</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Dahua%20Technology.png" alt="Dahua Technology" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">3M</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/3M.png" alt="3M" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">SAMSUNG</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Samsung.png" alt="Samsung" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">TP-LINK</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Tplink.png" alt="TP-Link" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
 
         <!-- Set 2 -->
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">CISCO</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Cisco.png" alt="Cisco" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">HIKVISION</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/HikVision.png" alt="Hikvision" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">EPSON</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Epson.png" alt="Epson" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">D-LINK</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Dlink.png" alt="D-Link" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">CANON</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Canon.png" alt="Canon" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">MICROSOFT</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Microsoft.png" alt="Microsoft" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">LENOVO</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Lenovo.png" alt="Lenovo" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">DELL</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Dell.png" alt="Dell" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">HP</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Hp.png" alt="HP" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">FORTINET</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Fortinet.png" alt="Fortinet" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">LOGITECH</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Logitech.png" alt="Logitech" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">ZEBRA</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Zebra.png" alt="Zebra" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">ZKTECO</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/ZKTeco.png" alt="ZKTeco" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">CP PLUS</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><span class="text-base sm:text-lg font-extrabold tracking-wider text-slate-800">CP PLUS</span></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">DAHUA</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Dahua%20Technology.png" alt="Dahua Technology" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">3M</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/3M.png" alt="3M" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">SAMSUNG</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Samsung.png" alt="Samsung" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
         <div class="brand-logo-card flex items-center justify-center min-w-[130px] sm:min-w-[150px] md:min-w-[170px] h-14 sm:h-16 px-4 sm:px-6 rounded-2xl bg-slateCard/90 border border-white/10 shadow-lg backdrop-blur-sm">
-          <span class="text-base sm:text-lg md:text-xl font-extrabold tracking-wider text-slate-300">TP-LINK</span>
+          <span class="flex items-center justify-center bg-white/95 rounded-xl px-3 py-1.5 shadow-sm"><img src="asset/Tplink.png" alt="TP-Link" width="120" height="28" loading="lazy" class="h-6 sm:h-7 w-auto max-w-[115px] object-contain" /></span>
         </div>
       </div>
     </div>
@@ -2510,6 +2521,20 @@
             </div>
             <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-3 sm:mb-4">Follow Us</h3>
             <p class="text-textMain text-sm sm:text-base leading-relaxed mb-6 sm:mb-8">Stay updated on our latest technology solutions, hardware arrivals, and enterprise security insights across the UAE.</p>
+            <div class="space-y-3.5 mb-8 sm:mb-10 text-sm sm:text-base">
+              <a href="tel:+971526998801" class="flex items-center gap-3 text-textMain hover:text-white transition">
+                <span class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0"><i class="fa-solid fa-phone text-accentCyan text-sm"></i></span>
+                +971 52 699 8801
+              </a>
+              <a href="mailto:info@primenetsolutions.ae" class="flex items-center gap-3 text-textMain hover:text-white transition">
+                <span class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0"><i class="fa-solid fa-envelope text-accentCyan text-sm"></i></span>
+                info@primenetsolutions.ae
+              </a>
+              <a href="https://wa.me/971526081576" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-textMain hover:text-white transition">
+                <span class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center shrink-0"><i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i></span>
+                Chat on WhatsApp
+              </a>
+            </div>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5 pt-2">
             <a href="https://linkedin.com/in/primenet-solutions-a11105448" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 rounded-2xl bg-white/5 border border-white/10 hover:border-accentCyan px-3 sm:px-4 py-3 sm:py-3.5 text-white hover:text-accentCyan transition-all font-semibold text-xs sm:text-sm group active:scale-95">
@@ -2522,7 +2547,7 @@
               <i class="fa-brands fa-facebook-f text-base sm:text-lg text-accentCyan group-hover:scale-110 transition-transform"></i> Facebook
             </a>
             <a href="https://x.com/PrimeNetUAE" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 rounded-2xl bg-white/5 border border-white/10 hover:border-accentCyan px-3 sm:px-4 py-3 sm:py-3.5 text-white hover:text-accentCyan transition-all font-semibold text-xs sm:text-sm group active:scale-95">
-              <i class="fa-brands fa-x-twitter text-base sm:text-lg text-accentCyan group-hover:scale-110 transition-transform"></i> Twitter (X)
+              <i class="fa-brands fa-x-twitter text-base sm:text-lg text-accentCyan group-hover:scale-110 transition-transform"></i> X (Twitter)
             </a>
             <a href="https://wa.me/971526081576" target="_blank" rel="noopener noreferrer" class="sm:col-span-2 flex items-center justify-center gap-2 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 hover:bg-emerald-500 px-3 sm:px-4 py-3 sm:py-3.5 text-emerald-300 hover:text-white transition-all font-semibold text-xs sm:text-sm group shadow-sm active:scale-95">
               <i class="fa-brands fa-whatsapp text-base sm:text-lg text-emerald-400 group-hover:text-white group-hover:scale-110 transition-all"></i> WhatsApp
@@ -2538,13 +2563,13 @@
             </div>
             <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-2">Location</h3>
             <p class="text-accentCyan font-semibold text-xs sm:text-sm mb-5 sm:mb-6 flex items-center gap-2">
-              <i class="fa-solid fa-map-pin text-accentMint"></i> 8F95+XC - Sharjah, UAE (Business Centre, SPC FZC)
+              <i class="fa-solid fa-map-pin text-accentMint"></i> PrimeNet Solutions FZC, Business Centre, SPC FZC, Sharjah, UAE
             </p>
           </div>
           <div class="relative w-full h-48 sm:h-56 md:h-64 rounded-2xl overflow-hidden border border-white/10 shadow-inner bg-slateMid">
             <iframe 
               title="PrimeNet Solutions Sharjah Location"
-              src="https://maps.google.com/maps?q=Sharjah+Publishing+City+Free+Zone&t=&z=14&ie=UTF8&iwloc=&output=embed" 
+              src="https://maps.google.com/maps?q=PrimeNet+Solutions+FZC,+Business+Centre,+SPC+Free+Zone,+Sharjah,+UAE&t=&z=14&ie=UTF8&iwloc=&output=embed" 
               width="100%" 
               height="100%" 
               style="border:0;" 
@@ -2553,6 +2578,10 @@
               referrerpolicy="no-referrer-when-downgrade"
               class="w-full h-full filter contrast-125 opacity-90 hover:opacity-100 transition duration-300">
             </iframe>
+            <div class="pointer-events-none absolute z-10 max-w-[85%] rounded-xl backdrop-blur-md border border-white/10 px-3.5 py-2.5 shadow-lg" style="background: rgba(8, 22, 43, .92); top: 12px; left: 12px;">
+              <p style="color:#ffffff;" class="text-sm font-bold leading-tight">PrimeNet Solutions FZC</p>
+              <p style="color:#cbd5e1;" class="text-xs leading-snug mt-0.5">Business Centre, SPC FZC, Sharjah, UAE · 8F95+XC</p>
+            </div>
           </div>
         </div>
       </div>
@@ -2594,13 +2623,13 @@
             <li><a href="https://www.instagram.com/primenetsolutions?cplk=OGxjazNjZzBpZmxs" target="_blank" rel="noopener noreferrer" class="hover:text-white transition" aria-label="Instagram"><i class="fa-brands fa-instagram w-5"></i> Instagram</a></li>
             <li><a href="https://linkedin.com/in/primenet-solutions-a11105448" target="_blank" rel="noopener noreferrer" class="hover:text-white transition" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in w-5"></i> LinkedIn</a></li>
             <li><a href="https://www.facebook.com/profile.php?id=61578535462272" target="_blank" rel="noopener noreferrer" class="hover:text-white transition" aria-label="Facebook"><i class="fa-brands fa-facebook-f w-5"></i> Facebook</a></li>
-            <li><a href="https://x.com/PrimeNetUAE" target="_blank" rel="noopener noreferrer" class="hover:text-white transition" aria-label="Twitter"><i class="fa-brands fa-x-twitter w-5"></i> Twitter</a></li>
+            <li><a href="https://x.com/PrimeNetUAE" target="_blank" rel="noopener noreferrer" class="hover:text-white transition" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter w-5"></i> X (Twitter)</a></li>
           </ul>
         </div>
       </div>
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 sm:pt-8 border-t border-white/5 text-xs text-textMain text-xs sm:text-xs font-mono text-textMain/90 text-center sm:text-left">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 sm:pt-8 border-t border-white/5 text-[13px] sm:text-sm text-textMain font-mono text-textMain/90 text-center sm:text-left">
         <p>&copy; 2026 PrimeNet Solutions FZC. All rights reserved.</p>
-        <p class="text-textMain text-xs sm:text-xs font-mono text-textMain/90">Designed &amp; Developed by <span class="text-accentCyan font-semibold">PrimeNet Solutions</span></p>
+        <p class="text-textMain text-[13px] sm:text-sm font-mono text-textMain/90">Designed &amp; Developed by <span class="text-accentCyan font-semibold">PrimeNet Solutions</span></p>
         <div class="flex gap-6">
           <button type="button" onclick="openLegal('privacy')" class="hover:text-white cursor-pointer">Privacy</button>
           <button type="button" onclick="openLegal('terms')" class="hover:text-white cursor-pointer">Terms</button>
@@ -4883,7 +4912,7 @@
   "Billing & VAT Compliance": "الفوترة والامتثال لضريبة القيمة المضافة",
   "Biometrics / ZKTeco": "القياسات الحيوية / ZKTeco",
   "Brands We Deal With": "العلامات التي نتعامل معها",
-  "Browse Products": "تصفح المنتجات",
+  "Explore Products": "استكشف المنتجات",
   "Build Your": "ابنِ مسيرتك",
   "Business Centre, SPC FZC, Sharjah, UAE": "مركز الأعمال، SPC FZC، الشارقة، الإمارات",
   "8F95+XC - Sharjah, UAE (Business Centre, SPC FZC)": "8F95+XC - الشارقة، الإمارات (مركز الأعمال، SPC FZC)",
@@ -4932,7 +4961,7 @@
   "Equipment": "المعدات",
   "Expert Implementation & AMC": "تنفيذ احترافي وصيانة سنوية",
   "Explore Infrastructure": "استكشف البنية التحتية",
-  "Explore Solutions": "استكشف الحلول",
+  "Explore Services": "استكشف خدماتنا",
   "Extensive range of enterprise IT and specialized equipment supplied across Sharjah, Dubai, and the UAE.": "مجموعة واسعة من معدات تقنية المعلومات والمعدات المتخصصة تُورد في الشارقة ودبي وجميع الإمارات.",
   "FTA-compliant VAT invoicing, quotations, and credit notes with Arabic/English templates.": "فوترة ضريبة القيمة المضافة وفق هيئة الزكاة والضريبة والجمارك، وعروض أسعار وإشعارات دائنة بقوالب عربية/إنجليزية.",
   "Facial AI": "الذكاء الاصطناعي للتعرف على الوجوه",
@@ -5006,10 +5035,10 @@
   "Project": "مشروع",
   "Reach out for a project estimate, collaboration, or just to say hello.": "تواصل معنا للحصول على تقدير مشروع أو للتعاون أو حتى لإلقاء التحية.",
   "Resilient SAN/NAS architectures, automated failover clustering, and local storage arrays built to satisfy strict on-soil data residency regulations.": "معماريات SAN/NAS مرنة، وعنقودة فائدة تلقائية، ومصفوفات تخزين محلية تلبي متطلبات إقامة البيانات على الأراضي الوطنية.",
-  "SIRA & Audit Ready": "جاهز لـ SIRA والتدقيق",
-  "SIRA Certified": "معتمد من SIRA",
+  "SIRA-Compliant": "متوافق مع SIRA",
+  "Send Us Your CV": "أرسل لنا سيرتك الذاتية",
   "SIRA Familiarity": "خبرة في متطلبات SIRA",
-  "SIRA-ready IP CCTV, perimeter intrusion deterrence, and enterprise firewalling.": "كاميرات IP جاهزة لـ SIRA، وردع التسلل المحيطي، وجدران نارية مؤسسية.",
+  "SIRA-compliant IP CCTV, perimeter intrusion deterrence, and enterprise firewalling.": "كاميرات IP متوافقة مع SIRA، وردع التسلل المحيطي، وجدران نارية مؤسسية.",
   "SURVEILLANCE": "المراقبة",
   "Scalable rackmount servers, SAN/NAS enclosures, and NVMe all-flash systems.": "خوادم قابلة للتوسع مثبتة في الرفوف، ووحدات SAN/NAS، وأنظمة تخزين NVMe بالكامل فلاش.",
   "Scroll FX": "تأثير التمرير",
@@ -5044,10 +5073,10 @@
   "Turnkey Enterprise Implementations": "تنفيذ مؤسسي جاهز",
   "UAE Driving License": "رخصة قيادة إماراتية",
   "UAE Market Impact": "الأثر في سوق الإمارات",
-  "UAE On-Soil Data": "بيانات داخل الإمارات",
+  "UAE Data Residency": "بيانات داخل الإمارات",
   "UAE Regulatory Ready": "جاهز للامتثال التنظيمي بالإمارات",
   "VLAN & Routing": "VLAN والتوجيه",
-  "View Catalog": "عرض الكتالوج",
+  "Explore Showcase": "استكشف المعرض",
   "Web Designing": "تصميم المواقع",
   "Web Solutions": "حلول الويب",
   "Website Creation & E-Commerce": "إنشاء المواقع والتجارة الإلكترونية",
@@ -5378,7 +5407,7 @@
       <i class="fa-solid fa-arrow-up"></i>
     </button>
     <a class="cta-quote" href="#contact" onclick="document.getElementById('contact')?.scrollIntoView({behavior:'smooth'}); return false;">
-      <i class="fa-solid fa-paper-plane"></i> Get Quote
+      <i class="fa-solid fa-paper-plane"></i> Get in touch
     </a>
     <button type="button" class="cta-icon-btn cta-contact" data-fab-toggle onclick="toggleFab()" aria-label="Open contact options" title="Contact options" aria-expanded="false">
       <i data-fab-icon class="fa-solid fa-comment-dots"></i>
