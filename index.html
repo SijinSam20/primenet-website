@@ -1070,6 +1070,21 @@
     :focus-visible { outline-color: #60a5fa; }
     #fabToggle.lottie-active.fab-menu-open::before { background-image: linear-gradient(90deg, #2563eb, #c2410c); box-shadow: 0 0 30px rgba(37, 99, 235, .45); }
     #scrollTopBtn { border-color: rgba(96, 165, 250, .35); color: #60a5fa; }
+
+    /* Hero slider: consistent alignment so slides don't jump.
+       Top-aligned grid + reserved headline/paragraph space keeps the
+       badge, headline and CTA row at the same position on every slide. */
+    #heroCarousel .hero-slide > .grid { align-items: start; }
+    #heroCarousel h1, #heroCarousel h2 { min-height: 4.4em; }
+    #heroCarousel .hero-slide p { min-height: 10em; }
+    @media (min-width: 640px) {
+      #heroCarousel h1, #heroCarousel h2 { min-height: 3.85em; }
+      #heroCarousel .hero-slide p { min-height: 6.7em; }
+    }
+    @media (min-width: 1024px) {
+      #heroCarousel h1, #heroCarousel h2 { min-height: 4.3em; }
+      #heroCarousel .hero-slide p { min-height: 7em; }
+    }
   </style>
   <style>
     /* ═══════════════════════════════════════════════════════════════
@@ -1655,11 +1670,12 @@
           <button onclick="goToSlide(2)" class="w-2.5 sm:w-3 h-2 sm:h-2.5 rounded-full bg-white/30 transition-all cursor-pointer" aria-label="Slide 3"></button>
         </div>
         <button onclick="nextSlide()" class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-white/20 text-white hover:bg-white/10 active:scale-95 flex items-center justify-center transition cursor-pointer bg-slateDeep/60 backdrop-blur-md" aria-label="Next Slide"><i class="fa-solid fa-arrow-right text-sm"></i></button>
+        <button type="button" id="carouselPauseBtn" onclick="toggleCarouselPause()" class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-white/20 text-white hover:bg-white/10 active:scale-95 flex items-center justify-center transition cursor-pointer bg-slateDeep/60 backdrop-blur-md" aria-label="Pause slideshow" aria-pressed="false" title="Pause slideshow"><i id="carouselPauseIcon" class="fa-solid fa-pause text-[11px] sm:text-xs"></i></button>
       </div>
 
-      <!-- 5-Second Cycle Progress Bar -->
+      <!-- 8-Second Cycle Progress Bar -->
       <div class="absolute bottom-0 left-0 right-0 h-1 bg-white/10 z-20 overflow-hidden">
-        <div id="slideProgressBar" class="h-full bg-gradient-to-r from-accentCyan via-accentMint to-accentViolet transition-all ease-linear" style="width: 0%; transition-duration: 5000ms;"></div>
+        <div id="slideProgressBar" class="h-full bg-gradient-to-r from-accentCyan via-accentMint to-accentViolet transition-all ease-linear" style="width: 0%; transition-duration: 8000ms;"></div>
       </div>
     </section>
 
@@ -2933,6 +2949,11 @@
     }
 
     let currentSlide = 0;
+    const SLIDE_MS = 8000;
+    let slideInterval = null;
+    let userPaused = false;
+    let focusPaused = false;
+    let carouselPaused = false;
     const slides = document.querySelectorAll('.hero-slide');
     const dotsContainer = document.getElementById('carouselDots');
     const dots = dotsContainer ? dotsContainer.querySelectorAll('button') : [];
@@ -2943,8 +2964,37 @@
       progressBar.style.transitionDuration = '0ms';
       progressBar.style.width = '0%';
       void progressBar.offsetWidth;
-      progressBar.style.transitionDuration = '5000ms';
+      if (carouselPaused) return;
+      progressBar.style.transitionDuration = SLIDE_MS + 'ms';
       progressBar.style.width = '100%';
+    }
+
+    function updatePauseButton() {
+      const btn = document.getElementById('carouselPauseBtn');
+      const icon = document.getElementById('carouselPauseIcon');
+      if (!btn || !icon) return;
+      icon.classList.toggle('fa-pause', !carouselPaused);
+      icon.classList.toggle('fa-play', carouselPaused);
+      btn.setAttribute('aria-pressed', carouselPaused ? 'true' : 'false');
+      const label = carouselPaused ? 'Play slideshow' : 'Pause slideshow';
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    }
+
+    function syncCarouselTimer() {
+      carouselPaused = userPaused || focusPaused;
+      clearInterval(slideInterval);
+      slideInterval = null;
+      if (!carouselPaused) {
+        slideInterval = setInterval(nextSlide, SLIDE_MS);
+      }
+      resetProgressBar();
+      updatePauseButton();
+    }
+
+    function toggleCarouselPause() {
+      userPaused = !userPaused;
+      syncCarouselTimer();
     }
 
     function updateCarousel() {
@@ -2971,8 +3021,9 @@
 
     function resetTimer() {
       clearInterval(slideInterval);
-      if (carouselPaused) return;
-      slideInterval = setInterval(nextSlide, 5000);
+      slideInterval = null;
+      if (carouselPaused) { resetProgressBar(); return; }
+      slideInterval = setInterval(nextSlide, SLIDE_MS);
       resetProgressBar();
     }
 
@@ -2994,7 +3045,7 @@
       resetTimer();
     }
 
-    let slideInterval = setInterval(nextSlide, 5000);
+    slideInterval = setInterval(nextSlide, SLIDE_MS);
     resetProgressBar();
 
     const heroSection = document.getElementById('hero');
@@ -3016,25 +3067,21 @@
 
     // Autoplay is intentionally NOT paused on hover: on desktop the cursor
     // commonly rests over the hero, which would stop the slideshow indefinitely.
-    // It still pauses for keyboard focus and prefers-reduced-motion (a11y).
-    let carouselPaused = false;
+    // It pauses for keyboard focus, prefers-reduced-motion (a11y), and the
+    // visible pause/play button above.
     (function initCarouselA11y() {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        clearInterval(slideInterval);
-        carouselPaused = true;
+        userPaused = true;
+        syncCarouselTimer();
         return;
       }
       const section = document.getElementById('hero');
       if (!section) return;
       function pause() {
-        if (!carouselPaused) { clearInterval(slideInterval); carouselPaused = true; }
+        if (!focusPaused) { focusPaused = true; syncCarouselTimer(); }
       }
       function resume() {
-        if (carouselPaused) {
-          carouselPaused = false;
-          slideInterval = setInterval(nextSlide, 5000);
-          resetProgressBar();
-        }
+        if (focusPaused) { focusPaused = false; syncCarouselTimer(); }
       }
       function keyboardFocus(el) {
         try { return !!(el && el.matches && el.matches(':focus-visible')); }
