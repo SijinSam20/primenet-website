@@ -1085,6 +1085,9 @@
       #heroCarousel h1, #heroCarousel h2 { min-height: 4.3em; }
       #heroCarousel .hero-slide p { min-height: 7em; }
     }
+    /* xl:block isn't in the compiled utilities (it was unused at build
+       time) — define it for the header Brochure link */
+    @media (min-width: 1280px) { .xl\:block { display: block; } }
   </style>
   <style>
     /* ═══════════════════════════════════════════════════════════════
@@ -1390,11 +1393,10 @@
                 <span class="font-semibold tracking-wide">Contact</span>
               </a>
             </li>
-            <li>
-              <a href="brochure/PNS Brochure.pdf" download target="_blank" onclick="showToast('Downloading PrimeNet Solutions Brochure PDF...')" style="--nav-glow: linear-gradient(90deg, #fbbf24, #f59e0b); --nav-glow-color: rgba(245,158,11,0.85);" class="premium-nav-item brochure-nav flex items-center gap-1.5 px-2 lg:px-3 py-2 border border-amber-500/20 bg-amber-500/5 hover:bg-amber-500/15 group">
-                <i class="fa-solid fa-file-pdf text-xs text-amber-400 brochure-arrow"></i>
-                <span class="font-semibold tracking-wide text-amber-300 group-hover:text-white">Brochure</span>
-                <span class="text-[8px] uppercase font-bold tracking-wider px-1 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">PDF</span>
+            <li class="hidden xl:block">
+              <a href="brochure/PNS Brochure.pdf" download target="_blank" onclick="showToast('Downloading PrimeNet Solutions Brochure PDF...')" class="premium-nav-item brochure-nav flex items-center gap-1 px-1.5 lg:px-2 py-1.5 group text-textSub hover:text-white transition-colors" aria-label="Download brochure (PDF)">
+                <i class="fa-solid fa-download text-[10px] text-accentCyan/80 brochure-arrow"></i>
+                <span class="font-semibold tracking-wide">Brochure</span>
               </a>
             </li>
           </ul>
@@ -1404,9 +1406,6 @@
           </div>
           <button type="button" data-theme-toggle onclick="toggleTheme()" class="ml-1 inline-flex items-center justify-center w-8 h-8 lg:w-9 lg:h-9 rounded-full border border-white/10 bg-white/5 text-textSub hover:text-white hover:border-accentCyan/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-accentCyan/60 transition-colors cursor-pointer shrink-0" aria-pressed="true" aria-label="Switch theme" title="Switch theme">
             <i data-theme-icon class="fa-solid fa-circle-half-stroke text-[11px] text-accentCyan"></i>
-          </button>
-          <button type="button" id="soundToggle" data-sound-toggle onclick="toggleScrollSound()" class="ml-1 inline-flex items-center justify-center w-8 h-8 lg:w-9 lg:h-9 rounded-full border border-white/10 bg-white/5 text-textSub hover:text-white hover:border-accentCyan/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-accentCyan/60 transition-colors cursor-pointer shrink-0" aria-pressed="false" aria-label="Enable scroll sound" title="Enable scroll sound">
-            <i data-sound-icon class="fa-solid fa-volume-high text-[11px] text-accentCyan"></i>
           </button>
           <a href="#contact" class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-accentCyan to-accentViolet px-3.5 lg:px-4 py-1.5 text-[11px] lg:text-xs font-semibold text-white shadow-lg shadow-accentCyan/20 hover:shadow-accentCyan/40 hover:-translate-y-0.5 transition-all shrink-0 ml-1">Get in touch</a>
         </div>
@@ -1424,7 +1423,7 @@
         <li><a href="#product-categories" class="mobile-nav-link block py-2 hover:text-white flex items-center gap-3" onclick="toggleMobileMenu()"><i class="fa-solid fa-layer-group text-sm text-accentCyan/80 w-5"></i> <span class="font-semibold text-white">Products</span></a></li>
         <li><a href="#careers" class="mobile-nav-link block py-2 hover:text-white flex items-center gap-3" onclick="toggleMobileMenu()"><i class="fa-solid fa-briefcase text-sm text-accentCyan/80 w-5"></i> <span class="font-semibold text-white">Careers</span></a></li>
         <li><a href="#site-footer" class="mobile-nav-link block py-2 hover:text-white flex items-center gap-3" onclick="toggleMobileMenu()"><i class="fa-solid fa-envelope text-sm text-accentCyan/80 w-5"></i> <span class="font-semibold text-white">Contact</span></a></li>
-        <li><a href="brochure/PNS Brochure.pdf" download target="_blank" onclick="showToast('Downloading PrimeNet Solutions Brochure PDF...'); toggleMobileMenu();" class="mobile-nav-link block py-2 hover:text-white flex items-center justify-between bg-amber-500/10 border border-amber-500/20 px-3 rounded-xl mt-1 text-amber-300"><span class="flex items-center gap-3"><i class="fa-solid fa-file-pdf text-sm text-amber-400 w-5"></i> <span class="font-semibold">Download Brochure</span></span> <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/30">PDF</span></a></li>
+        <li><a href="brochure/PNS Brochure.pdf" download target="_blank" onclick="showToast('Downloading PrimeNet Solutions Brochure PDF...'); toggleMobileMenu();" class="mobile-nav-link block py-2 hover:text-white flex items-center gap-3"><i class="fa-solid fa-download text-sm text-accentCyan w-5"></i> <span class="font-semibold">Brochure (PDF)</span></a></li>
         </ul>
         <div class="sticky bottom-0 px-5 py-3 bg-slateMid/95 backdrop-blur-2xl border-t border-white/5">
           <div class="lang-switch flex lg:hidden items-center justify-center gap-2 mb-2" role="group" aria-label="Language">
@@ -1437,17 +1436,6 @@
               <span data-theme-label>Switch to dark theme</span>
             </span>
             <span class="text-[10px] uppercase tracking-wider text-textSub/60">Theme</span>
-          </button>
-          <button type="button" data-sound-toggle onclick="toggleScrollSound()" class="w-full flex items-center justify-between rounded-full border border-white/10 bg-white/5 px-4 py-2.5 mb-2 text-xs font-semibold text-textSub hover:text-white transition-colors cursor-pointer" aria-pressed="false" aria-label="Enable scroll sound">
-            <span class="flex items-center gap-2.5">
-              <span class="relative flex h-2 w-2">
-                <span data-sound-pulse class="absolute inline-flex h-full w-full rounded-full bg-accentMint opacity-75 animate-ping"></span>
-                <span data-sound-dot class="relative inline-flex h-2 w-2 rounded-full bg-accentMint"></span>
-              </span>
-              <i data-sound-icon class="fa-solid fa-volume-high text-[11px] text-accentCyan"></i>
-              <span data-sound-label>Sound On</span>
-            </span>
-            <span class="text-[10px] uppercase tracking-wider text-textSub/60">Scroll FX</span>
           </button>
           <a href="#contact" class="block w-full text-center rounded-full bg-gradient-to-r from-accentCyan to-accentViolet px-5 py-3 font-semibold text-white shadow-lg shadow-accentCyan/20" onclick="toggleMobileMenu()">Get in touch</a>
         </div>
@@ -1495,7 +1483,6 @@
                 <p class="text-base sm:text-lg md:text-xl text-textMain leading-relaxed mb-6 sm:mb-8 max-w-lg mx-auto lg:mx-0">From network architecture and server integration to commercial hardware supply, PrimeNet Solutions delivers the technology backbone your business needs to operate with total confidence.</p>
                 <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
                   <a href="#showcase" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accentCyan to-accentViolet px-6 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base font-bold text-white shadow-xl shadow-accentCyan/20 hover:shadow-accentCyan/40 hover:-translate-y-1 transition-all">View Catalog</a>
-                  <button onclick="window.open('brochure/PNS Brochure.pdf','_blank')" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base font-bold text-white hover:bg-white/10 hover:-translate-y-1 transition-all cursor-pointer"><i class="fa-solid fa-download text-xs sm:text-sm"></i> Brochure</button>
                 </div>
               </div>
 
@@ -1577,7 +1564,6 @@
                 <p class="text-base sm:text-lg md:text-xl text-textMain leading-relaxed mb-6 sm:mb-8 max-w-lg mx-auto lg:mx-0">Industrial-Grade Precision & Heavy-Duty Production Technology. We supply high-performance, specialized hardware built to handle demanding technical workflows and commercial production environments.</p>
                 <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
                   <a href="#showcase" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accentCyan to-accentViolet px-6 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base font-bold text-white shadow-xl shadow-accentCyan/20 hover:shadow-accentCyan/40 hover:-translate-y-1 transition-all">Browse Products</a>
-                  <button onclick="window.open('brochure/PNS Brochure.pdf','_blank')" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base font-bold text-white hover:bg-white/10 hover:-translate-y-1 transition-all cursor-pointer"><i class="fa-solid fa-download text-xs sm:text-sm"></i> Brochure</button>
                 </div>
               </div>
 
@@ -1626,7 +1612,6 @@
                 <p class="text-base sm:text-lg md:text-xl text-textMain leading-relaxed mb-6 sm:mb-8 max-w-lg mx-auto lg:mx-0">PrimeNet Solutions provides end-to-end commercial security deployments designed for reliability and round-the-clock protection. We integrate enterprise-grade IP video surveillance, biometric entry barriers, and smart monitoring systems.</p>
                 <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
                   <a href="#services" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accentCyan to-accentViolet px-6 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base font-bold text-white shadow-xl shadow-accentCyan/20 hover:shadow-accentCyan/40 hover:-translate-y-1 transition-all">Explore Solutions</a>
-                  <button onclick="window.open('brochure/PNS Brochure.pdf','_blank')" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 sm:px-8 py-3.5 sm:py-4 text-sm sm:text-base font-bold text-white hover:bg-white/10 hover:-translate-y-1 transition-all cursor-pointer"><i class="fa-solid fa-download text-xs sm:text-sm"></i> Brochure</button>
                 </div>
               </div>
 
@@ -2727,11 +2712,6 @@
       </div>
     </div>
   </div>
-
-  <!-- Mobile Floating Sound Bubble -->
-  <button type="button" id="soundToggleMobile" data-sound-toggle onclick="toggleScrollSound()" class="lg:hidden fixed bottom-4 left-4 z-50 w-11 h-11 rounded-full border border-white/10 bg-slateDeep/90 backdrop-blur-md text-textSub hover:text-white hover:border-accentCyan/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-accentCyan/60 transition-all duration-300 cursor-pointer shadow-lg flex items-center justify-center" aria-pressed="false" aria-label="Enable scroll sound" title="Enable scroll sound">
-    <i data-sound-icon class="fa-solid fa-volume-xmark text-[11px] text-textSub"></i>
-  </button>
 
   <!-- Chatbot Widget & Floating Action Cluster -->
   <div id="chatWidget" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end space-y-2.5 sm:space-y-3 transition-all duration-300">
@@ -5391,9 +5371,6 @@
   </button>
   <!-- Sticky mobile CTA -->
   <div id="mobileCtaBar" role="navigation" aria-label="Quick contact">
-    <button type="button" class="cta-icon-btn cta-sound" data-sound-toggle onclick="toggleScrollSound()" aria-pressed="false" aria-label="Toggle scroll sound" title="Toggle sound">
-      <i data-sound-icon class="fa-solid fa-volume-xmark"></i>
-    </button>
     <a class="cta-wa" href="https://wa.me/971526081576?text=Hello%20PrimeNet%2C%20I%20need%20a%20quote." target="_blank" rel="noopener noreferrer">
       <i class="fa-brands fa-whatsapp"></i> WhatsApp
     </a>
