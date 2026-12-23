@@ -1670,7 +1670,6 @@
           <button onclick="goToSlide(2)" class="w-2.5 sm:w-3 h-2 sm:h-2.5 rounded-full bg-white/30 transition-all cursor-pointer" aria-label="Slide 3"></button>
         </div>
         <button onclick="nextSlide()" class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-white/20 text-white hover:bg-white/10 active:scale-95 flex items-center justify-center transition cursor-pointer bg-slateDeep/60 backdrop-blur-md" aria-label="Next Slide"><i class="fa-solid fa-arrow-right text-sm"></i></button>
-        <button type="button" id="carouselPauseBtn" onclick="toggleCarouselPause()" class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-white/20 text-white hover:bg-white/10 active:scale-95 flex items-center justify-center transition cursor-pointer bg-slateDeep/60 backdrop-blur-md" aria-label="Pause slideshow" aria-pressed="false" title="Pause slideshow"><i id="carouselPauseIcon" class="fa-solid fa-pause text-[11px] sm:text-xs"></i></button>
       </div>
 
       <!-- 8-Second Cycle Progress Bar -->
@@ -2951,7 +2950,6 @@
     let currentSlide = 0;
     const SLIDE_MS = 8000;
     let slideInterval = null;
-    let userPaused = false;
     let focusPaused = false;
     let carouselPaused = false;
     const slides = document.querySelectorAll('.hero-slide');
@@ -2969,32 +2967,14 @@
       progressBar.style.width = '100%';
     }
 
-    function updatePauseButton() {
-      const btn = document.getElementById('carouselPauseBtn');
-      const icon = document.getElementById('carouselPauseIcon');
-      if (!btn || !icon) return;
-      icon.classList.toggle('fa-pause', !carouselPaused);
-      icon.classList.toggle('fa-play', carouselPaused);
-      btn.setAttribute('aria-pressed', carouselPaused ? 'true' : 'false');
-      const label = carouselPaused ? 'Play slideshow' : 'Pause slideshow';
-      btn.setAttribute('aria-label', label);
-      btn.title = label;
-    }
-
     function syncCarouselTimer() {
-      carouselPaused = userPaused || focusPaused;
+      carouselPaused = focusPaused;
       clearInterval(slideInterval);
       slideInterval = null;
       if (!carouselPaused) {
         slideInterval = setInterval(nextSlide, SLIDE_MS);
       }
       resetProgressBar();
-      updatePauseButton();
-    }
-
-    function toggleCarouselPause() {
-      userPaused = !userPaused;
-      syncCarouselTimer();
     }
 
     function updateCarousel() {
@@ -3067,11 +3047,10 @@
 
     // Autoplay is intentionally NOT paused on hover: on desktop the cursor
     // commonly rests over the hero, which would stop the slideshow indefinitely.
-    // It pauses for keyboard focus, prefers-reduced-motion (a11y), and the
-    // visible pause/play button above.
+    // It pauses only for keyboard focus and prefers-reduced-motion (a11y).
     (function initCarouselA11y() {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        userPaused = true;
+        focusPaused = true;
         syncCarouselTimer();
         return;
       }
