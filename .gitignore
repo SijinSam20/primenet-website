@@ -3,9 +3,10 @@ Backup/
 twbuild/
 *.zip
 
-# Leftover standalone assets (site is a single inline index.html)
-css/
-js/
+# Leftover standalone assets in the ROOT css/js folders only
+# (anchored with / so asset/fontawesome/css/ etc. are NOT ignored)
+/css/
+/js/
 
 # Downloaded reference templates
 Template/
