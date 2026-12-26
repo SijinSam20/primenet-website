@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Content Security Policy: restrict resource origins -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.google.com https://www.gstatic.com https://maps.google.com https://mt.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' https://images.unsplash.com data: https://maps.google.com https://mt.googleapis.com; connect-src 'self' https://api.emailjs.com https://www.google.com https://maps.google.com https://mt.googleapis.com; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://maps.google.com https://mt.googleapis.com; connect-src 'self' https://api.emailjs.com https://www.google.com https://www.gstatic.com https://maps.google.com https://mt.googleapis.com; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self';" />
   <title>PrimeNet Solutions FZC - IT, Networking & Security in Sharjah, UAE</title>
   <meta name="description" content="Sharjah IT integrator for enterprise networking, SIRA-compliant CCTV & biometrics, servers and AMC support across Dubai, Abu Dhabi and the UAE." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -52,20 +52,13 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
   <link rel="manifest" href="/favicons/site.webmanifest" />
 
-  <!-- Third-party origins: connect early, only what is actually fetched -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
-  <link rel="dns-prefetch" href="https://images.unsplash.com" />
-  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+  <!-- Self-hosted fonts/icons: no third-party requests on first load -->
+  <link rel="preload" href="asset/fontawesome/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="asset/fontawesome/webfonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin />
 
-  <!-- Icon webfonts start downloading in parallel with their stylesheet -->
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin integrity="sha384-YxWlWCDksuL6Ljn1HkJNPH8l+jSRIWPpMpPw3pFa0QnmLXjwV/uPwpDm/b9vn/o1" />
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin integrity="sha384-bkcB7e1rvHdmNnhkhQO4nuNk9I0RiTPMW8QUEuAB43yV0a+pj+4wcq0TqdEjkAG0" />
-
-  <!-- Only the weights the page actually renders (400–800) -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous" />
+  <!-- Self-hosted Poppins (400–800) + Tajawal, and Font Awesome icons -->
+  <link rel="stylesheet" href="asset/fonts/fonts.css" />
+  <link rel="stylesheet" href="asset/fontawesome/css/all.min.css" />
   <script type="text/javascript">
     (function(){
       // Set these two values to enable direct in-page sending.
@@ -96,35 +89,25 @@
                 emailjs.init({ publicKey: PNS_EMAILJS_PUBLIC_KEY });
                 window.__PNS_EMAILJS_READY = true;
               } catch (e) {
-                console.log("EmailJS init note:", e);
+                /* SDK init failed silently; the form falls back to mailto. */
               }
             }
             resolve(window.__PNS_EMAILJS_READY === true);
           };
 
           var tag = document.createElement('script');
-          tag.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js";
-          tag.integrity = "sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS";
-          tag.crossOrigin = "anonymous";
+          tag.src = "asset/email.min.js";
           tag.async = true;
           tag.onload = function () { done(true); };
           tag.onerror = function () { done(false); };
           document.head.appendChild(tag);
 
-          // Never let a slow CDN hold the form hostage.
+          // Never let a slow load hold the form hostage.
           setTimeout(function () { done(typeof emailjs !== 'undefined'); }, 6000);
         });
 
         return sdkPromise;
       };
-
-      if (PNS_EMAILJS_PUBLIC_KEY && PNS_EMAILJS_SERVICE_ID && PNS_EMAILJS_TEMPLATE_ID) {
-        // Warm the connection, not the bytes.
-        var pre = document.createElement('link');
-        pre.rel = 'preconnect';
-        pre.href = 'https://cdn.jsdelivr.net';
-        document.head.appendChild(pre);
-      }
     })();
   </script>
 
@@ -833,10 +816,9 @@
   <link rel="alternate" hreflang="en" href="https://primenetsolutions.ae/" />
   <link rel="alternate" hreflang="ar" href="https://primenetsolutions.ae/?lang=ar" />
   <link rel="alternate" hreflang="x-default" href="https://primenetsolutions.ae/" />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
     [dir="rtl"] { text-align: right; }
-    [dir="rtl"] body { font-family: 'Tajawal', 'Inter', sans-serif; }
+    [dir="rtl"] body { font-family: 'Tajawal', 'Poppins', sans-serif; }
     [dir="rtl"] .font-display { font-family: 'Tajawal', 'Poppins', sans-serif; }
     [dir="rtl"] .text-left, [dir="rtl"] .sm\:text-left,
     [dir="rtl"] .md\:text-left, [dir="rtl"] .lg\:text-left { text-align: right !important; }
@@ -2051,7 +2033,7 @@
             <div class="relative h-full rounded-[23px] bg-slateCard/90 backdrop-blur-2xl p-5 sm:p-6 flex flex-col justify-between overflow-hidden border border-white/5">
               <div>
                 <div class="relative aspect-[16/10] overflow-hidden rounded-2xl mb-5 sm:mb-6 border border-white/10 bg-slateDeep">
-                  <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=720&h=450&q=70" alt="Enterprise network cabling and server patch bays" width="720" height="450" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 filter contrast-110 brightness-95" />
+                  <img src="asset/showcase/showcase-1.jpg" alt="Enterprise network cabling and server patch bays" width="720" height="450" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 filter contrast-110 brightness-95" />
                   <div class="absolute inset-0 bg-gradient-to-t from-slateDeep via-transparent to-black/30"></div>
                   <div class="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 inline-flex items-center gap-1.5 rounded-full bg-slateDeep/85 backdrop-blur-md border border-accentCyan/40 px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-semibold text-accentCyan shadow-lg">
                     <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-accentCyan animate-ping"></span>
@@ -2083,7 +2065,7 @@
             <div class="relative h-full rounded-[23px] bg-slateCard/90 backdrop-blur-2xl p-5 sm:p-6 flex flex-col justify-between overflow-hidden border border-white/5">
               <div>
                 <div class="relative aspect-[16/10] overflow-hidden rounded-2xl mb-5 sm:mb-6 border border-white/10 bg-slateDeep">
-                  <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=720&h=450&q=70" alt="Cyber biometric security scanner visualization" width="720" height="450" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 filter contrast-115 brightness-95" />
+                  <img src="asset/showcase/showcase-2.jpg" alt="Cyber biometric security scanner visualization" width="720" height="450" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 filter contrast-115 brightness-95" />
                   <div class="absolute inset-0 bg-gradient-to-t from-slateDeep via-transparent to-black/30"></div>
                   <div class="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 inline-flex items-center gap-1.5 rounded-full bg-slateDeep/85 backdrop-blur-md border border-accentCyan/40 px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-semibold text-cyan-300 shadow-lg">
                     <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-accentCyan animate-ping"></span>
@@ -2115,7 +2097,7 @@
             <div class="relative h-full rounded-[23px] bg-slateCard/90 backdrop-blur-2xl p-5 sm:p-6 flex flex-col justify-between overflow-hidden border border-white/5">
               <div>
                 <div class="relative aspect-[16/10] overflow-hidden rounded-2xl mb-5 sm:mb-6 border border-white/10 bg-slateDeep">
-                  <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=720&h=450&q=70" alt="Enterprise data storage server arrays with glowing fiber lines" width="720" height="450" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 filter contrast-110 brightness-95" />
+                  <img src="asset/showcase/showcase-3.jpg" alt="Enterprise data storage server arrays with glowing fiber lines" width="720" height="450" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 filter contrast-110 brightness-95" />
                   <div class="absolute inset-0 bg-gradient-to-t from-slateDeep via-transparent to-black/30"></div>
                   <div class="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 inline-flex items-center gap-1.5 rounded-full bg-slateDeep/85 backdrop-blur-md border border-accentCyan/40 px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-semibold text-accentCyan shadow-lg">
                     <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-accentCyan animate-ping"></span>
@@ -2574,17 +2556,25 @@
             </p>
           </div>
           <div class="relative w-full h-48 sm:h-56 md:h-64 rounded-2xl overflow-hidden border border-white/10 shadow-inner bg-slateMid">
-            <iframe 
+            <iframe
+              id="locationMapFrame"
               title="PrimeNet Solutions Sharjah Location"
-              src="https://maps.google.com/maps?q=PrimeNet+Solutions+FZC,+Business+Centre,+SPC+Free+Zone,+Sharjah,+UAE&t=&z=14&ie=UTF8&iwloc=&output=embed" 
-              width="100%" 
-              height="100%" 
-              style="border:0;" 
-              allowfullscreen="" 
-              loading="lazy" 
+              data-src="https://maps.google.com/maps?q=PrimeNet+Solutions+FZC,+Business+Centre,+SPC+Free+Zone,+Sharjah,+UAE&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
               class="w-full h-full filter contrast-125 opacity-90 hover:opacity-100 transition duration-300">
             </iframe>
+            <div id="mapPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center gap-3 text-center px-6" style="z-index:5; background: rgb(var(--c-slate-mid));">
+              <i class="fa-solid fa-map-location-dot text-3xl" style="color: rgb(var(--c-cyan));"></i>
+              <p class="text-sm max-w-xs" style="color: rgb(var(--c-text-sub));">The interactive map loads Google Maps only when you press the button.</p>
+              <button type="button" id="loadMapBtn" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accentCyan to-accentViolet px-5 py-2.5 text-sm font-bold text-white shadow-lg hover:shadow-xl active:scale-95 transition-all cursor-pointer border-0">
+                <i class="fa-solid fa-map-pin text-xs"></i> Load map
+              </button>
+            </div>
             <div class="pointer-events-none absolute z-10 max-w-[85%] rounded-xl backdrop-blur-md border border-white/10 px-3.5 py-2.5 shadow-lg" style="background: rgba(8, 22, 43, .92); top: 12px; left: 12px;">
               <p style="color:#ffffff;" class="text-sm font-bold leading-tight">PrimeNet Solutions FZC</p>
               <p style="color:#cbd5e1;" class="text-xs leading-snug mt-0.5">Business Centre, SPC FZC, Sharjah, UAE · 8F95+XC</p>
@@ -2594,6 +2584,20 @@
       </div>
     </div>
   </section>
+
+  <script>
+    /* Location map: Google Maps loads only after an explicit button press. */
+    (function () {
+      var btn = document.getElementById('loadMapBtn');
+      var frame = document.getElementById('locationMapFrame');
+      var placeholder = document.getElementById('mapPlaceholder');
+      if (!btn || !frame) return;
+      btn.addEventListener('click', function () {
+        if (frame.dataset.src) frame.src = frame.dataset.src;
+        if (placeholder) placeholder.style.display = 'none';
+      });
+    })();
+  </script>
 
   <!-- Footer -->
   <footer id="site-footer" class="bg-slateDeep border-t border-white/5 pt-12 sm:pt-16 pb-8 safe-bottom">
@@ -2638,7 +2642,7 @@
         <p>&copy; 2026 PrimeNet Solutions FZC. All rights reserved.</p>
         <p class="text-textMain text-xs sm:text-sm font-mono text-textMain/90">Designed &amp; Developed by <span class="text-accentCyan font-semibold">PrimeNet Solutions</span></p>
         <div class="flex gap-6">
-          <button type="button" onclick="openLegal('privacy')" class="hover:text-white cursor-pointer">Privacy</button>
+          <a href="privacy.html" class="hover:text-white transition">Privacy</a>
           <button type="button" onclick="openLegal('terms')" class="hover:text-white cursor-pointer">Terms</button>
         </div>
       </div>
@@ -2743,6 +2747,9 @@
             <span id="submitBtnText">Send Message</span>
             <i class="fa-solid fa-paper-plane text-xs"></i>
           </button>
+          <p class="text-[11px] leading-relaxed text-center" style="color: rgb(var(--c-text-sub));">
+            By submitting, you agree to our <a href="privacy.html" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2" style="color: rgb(var(--c-cyan));">Privacy Policy</a>. We use your details only to respond to your enquiry. CVs are kept for up to 12 months for recruitment.
+          </p>
         </form>
         <p id="formFeedback" class="mt-3 text-xs sm:text-sm text-accentMint font-medium hidden text-center">Thanks! We'll be in touch soon.</p>
       </div>
@@ -2842,20 +2849,30 @@
 
     let attachedFile = null;
     let useMailto = false;
-    const ALLOWED_TYPES = ['application/pdf', 'image/jpeg', 'image/png'];
+    const UPLOAD_MAX_BYTES = 10 * 1024 * 1024;
+    const UPLOAD_EXTS = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png' };
+
+    // Strict upload validation: extension allowlist + MIME must match the
+    // extension (when the browser reports one) + 10MB size cap. Applied on
+    // selection AND again in submitForm() before anything is forwarded.
+    function validateUploadFile(file) {
+      if (!file) return null;
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
+      const expected = UPLOAD_EXTS[ext];
+      if (!expected) return 'Only PDF, JPEG and PNG files are allowed.';
+      if (file.type && file.type !== expected) return 'That file type does not match its extension. Only PDF, JPEG and PNG files are allowed.';
+      if (file.size === 0) return 'The selected file is empty.';
+      if (file.size > UPLOAD_MAX_BYTES) return 'File exceeds 10MB limit. Please attach a smaller file.';
+      return null;
+    }
 
     function handleFileSelected(event) {
       const file = event.target.files[0];
       if (!file) return;
 
-      if (!ALLOWED_TYPES.includes(file.type)) {
-        showToast('Only PDF, JPEG and PNG files are allowed.');
-        event.target.value = '';
-        return;
-      }
-
-      if (file.size > 10 * 1024 * 1024) {
-        showToast('File exceeds 10MB limit. Please attach a smaller file.');
+      const uploadError = validateUploadFile(file);
+      if (uploadError) {
+        showToast(uploadError);
         event.target.value = '';
         return;
       }
@@ -3162,7 +3179,7 @@
         wrap.classList.remove('hidden');
         wrap.classList.add('flex');
       } catch (e) {
-        console.log('reCAPTCHA render note:', e);
+        /* reCAPTCHA could not render; submission falls back gracefully. */
       }
     }
     function getRecaptchaToken() {
@@ -3251,6 +3268,13 @@
 
       if (!name || !email || !phone || !message) {
         showToast('Please fill in all fields (Name, Email, Phone, Message).');
+        return;
+      }
+
+      // Re-validate the attachment at submission time, before forwarding.
+      const uploadError = validateUploadFile(attachedFile);
+      if (uploadError) {
+        showToast(uploadError);
         return;
       }
 
@@ -3349,7 +3373,7 @@
             reader.readAsDataURL(attachedFile);
           });
         } catch (e) {
-          console.log('Attachment read note:', e);
+          /* Attachment could not be read; continue without it. */
         }
       }
 
@@ -3388,7 +3412,7 @@
           setBusy(false, 'Sent');
           setTimeout(closeModal, 2000);
         }, function(error) {
-          console.log('EmailJS direct send note:', error);
+          /* Direct send failed silently; fall back to the mailto draft. */
           setBusy(false, defaultLabel);
           openMailDraft();
         });
@@ -4846,7 +4870,7 @@
       }
       if (window.lottie) { initLottie(); return; }
       var s = document.createElement('script');
-      s.src = 'https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js';
+      s.src = 'asset/lottie.min.js';
       s.async = true;
       s.onload = initLottie;
       document.head.appendChild(s);

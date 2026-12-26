@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Only real, crawlable pages belong in a sitemap.
-  This is a single-page site, so there is exactly one entry.
+  This is a single-page site plus a standalone Privacy Policy page.
   Section anchors (#about, #services, ...) are NOT separate pages
   and must not be listed — search engines ignore them.
 -->
@@ -9,7 +9,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://primenetsolutions.ae/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -17,5 +17,11 @@
       <image:title>PrimeNet Solutions FZC — Sharjah-based enterprise IT integrator</image:title>
       <image:caption>Enterprise networking, SIRA-compliant security, biometrics, servers and IT maintenance contracts across the UAE.</image:caption>
     </image:image>
+  </url>
+  <url>
+    <loc>https://primenetsolutions.ae/privacy.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
   </url>
 </urlset>
